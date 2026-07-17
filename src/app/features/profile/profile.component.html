@@ -6,17 +6,13 @@
 
             <img *ngIf="profile.avatar" [src]="profile.avatar">
 
-            <span *ngIf="!profile.avatar">
-
-                👤
-
-            </span>
+            <mat-icon *ngIf="!profile.avatar">person</mat-icon>
 
         </div>
 
         <label class="upload-btn">
 
-            📸 Change Avatar
+            <mat-icon>camera_alt</mat-icon> Change Avatar
 
             <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden>
 

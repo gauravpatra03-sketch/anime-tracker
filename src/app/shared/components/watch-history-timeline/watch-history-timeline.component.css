@@ -1,0 +1,275 @@
+/* =========================
+   WATCH HISTORY TIMELINE COMPONENT
+   ========================= */
+
+.watch-history-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.history-header h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+.clear-btn {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   TIMELINE
+   ========================= */
+
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #f7c948 0%, #fdcb6e 50%, #ff6b6b 100%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 25px;
+  animation: slideInLeft 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -40px;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.marker-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.timeline-content {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.event-title {
+  font-weight: 600;
+  color: #222;
+  font-size: 1rem;
+  flex: 1;
+}
+
+.event-time {
+  font-size: 0.85rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+.event-description {
+  color: #555;
+  font-size: 0.95rem;
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.event-image {
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 200px;
+}
+
+.event-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* =========================
+   NO HISTORY STATE
+   ========================= */
+
+.no-history {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 1rem;
+}
+
+.no-history p {
+  margin: 0;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 768px) {
+  .watch-history-container {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .history-header h3 {
+    font-size: 1.5rem;
+  }
+
+  .timeline {
+    padding-left: 35px;
+  }
+
+  .timeline::before {
+    left: 12px;
+  }
+
+  .timeline-marker {
+    left: -35px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .marker-icon {
+    font-size: 1rem;
+  }
+
+  .event-header {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .event-time {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .watch-history-container {
+    padding: 15px;
+  }
+
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .history-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-marker {
+    left: -30px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .marker-icon {
+    font-size: 0.9rem;
+  }
+
+  .timeline-content {
+    padding: 15px;
+  }
+
+  .event-title {
+    font-size: 0.95rem;
+  }
+
+  .event-description {
+    font-size: 0.9rem;
+  }
+}

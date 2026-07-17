@@ -1,0 +1,46 @@
+<div class="genre-distribution-container">
+  <div class="genre-header">
+    <h3><mat-icon>theater_comedy</mat-icon> Genre Distribution</h3>
+    <p class="genre-subtitle">Your anime watching preferences</p>
+  </div>
+
+  <div class="genre-content" *ngIf="genreData.length > 0">
+    <div class="genre-bars">
+      <div class="genre-item" *ngFor="let genre of genreData; let i = index">
+        <div class="genre-info">
+          <span class="genre-name">{{ genre.genre }}</span>
+          <span class="genre-count">{{ genre.count }} anime</span>
+        </div>
+        <div class="genre-bar-container">
+          <div
+            class="genre-bar"
+            [style.width.%]="getGenrePercentage(genre.count)"
+            [style.background-color]="genre.color"
+            [style.animation-delay]="(i * 0.1) + 's'"
+          >
+            <span class="genre-percentage">{{ genre.percentage }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-stats">
+      <div class="stat-box">
+        <span class="stat-value">{{ genreData.length }}</span>
+        <span class="stat-label">Unique Genres</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ totalGenres }}</span>
+        <span class="stat-label">Total Genre Tags</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ genreData.length ? genreData[0].genre : 'N/A' }}</span>
+        <span class="stat-label">Top Genre</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-data" *ngIf="genreData.length === 0">
+    <p><mat-icon>bar_chart</mat-icon> No genre data available. Add anime to your watchlist to see distribution.</p>
+  </div>
+</div>

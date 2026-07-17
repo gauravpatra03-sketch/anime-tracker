@@ -1,19 +1,22 @@
 <div class="continue-page">
 
   <h1 class="page-title">
-    Continue Watching ▶️
+    Continue Watching <mat-icon>play_circle</mat-icon>
   </h1>
 
   <p class="subtitle">
     Pick up right where you left off.
   </p>
 
-  <div
+  <app-empty-state
     *ngIf="continueWatching.length === 0"
-    class="empty-box"
+    icon="play_circle"
+    title="No anime currently in progress"
+    message="Start watching anime and they'll appear here for easy access."
+    buttonText="Discover Anime"
+    [buttonLink]="'/search'"
   >
-    ▶️ No anime currently in progress.
-  </div>
+  </app-empty-state>
 
   <div class="continue-grid">
 
@@ -22,12 +25,12 @@
       *ngFor="let anime of continueWatching"
     >
 
-      <img
-        [src]="anime.image"
-        [alt]="anime.title"
-      >
+       <img
+         [src]="anime.image"
+         [alt]="anime.title"
+       >
 
-      <div class="card-content">
+       <div class="card-content">
 
         <h3>
           {{ anime.title }}
@@ -46,13 +49,17 @@
           [watchedEpisodes]="anime.watchedEpisodes || 0"
           [totalEpisodes]="anime.episodes || 0">
         </app-progress-bar>
-
-        <button
-          class="resume-btn"
-          [routerLink]="['/anime', anime.id]"
-        >
-          ▶ Resume
-        </button>
+        
+<select
+  class="streaming-select"
+  (change)="openStreamingSite($event, anime)"
+  [attr.aria-label]="'Select streaming site for ' + getAnimeTitle(anime)"
+>
+  <option value="" disabled selected>Choose Site</option>
+  <option *ngFor="let site of streamingSites" [value]="site.url">
+    {{ site.name }}
+  </option>
+</select>
 
       </div>
 

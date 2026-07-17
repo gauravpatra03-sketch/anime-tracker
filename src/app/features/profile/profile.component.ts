@@ -61,7 +61,7 @@ export class ProfileComponent
       );
 
     this.toastService.success(
-      'Profile updated successfully 👤'
+      'Profile updated successfully'
     );
   }
 

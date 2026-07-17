@@ -13,21 +13,31 @@
 
       <div class="hero-buttons">
 
-        <button
-          class="primary-btn"
-          routerLink="/search">
+        <app-tooltip
+          text="Search and discover new anime to add to your watchlist"
+          position="bottom"
+        >
+          <button
+            class="primary-btn"
+            routerLink="/search">
 
-          🔍 Explore Anime
+            <mat-icon>search</mat-icon> Explore Anime
 
-        </button>
+          </button>
+        </app-tooltip>
 
-        <button
-          class="secondary-btn"
-          routerLink="/tracker">
+        <app-tooltip
+          text="View and manage all anime in your watchlist"
+          position="bottom"
+        >
+          <button
+            class="secondary-btn"
+            routerLink="/tracker">
 
-          📚 My Tracker
+            <mat-icon>menu_book</mat-icon> My Tracker
 
-        </button>
+          </button>
+        </app-tooltip>
 
       </div>
 

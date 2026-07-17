@@ -1,6 +1,18 @@
-<div class="anime-card" *ngIf="anime">
+<div class="anime-card" *ngIf="anime" [style.animation-delay]="getAnimationDelay()">
 
-  <img [src]="getImage()" [alt]="getTitle()" />
+  <div class="image-container">
+    <img 
+      [lazyLoad]="getImage()" 
+      [alt]="getTitle()"
+      loading="lazy"
+      decoding="async"
+      (loaded)="onImageLoad()"
+      [class.loaded]="imageLoaded"
+    />
+    <div class="image-placeholder" *ngIf="!imageLoaded">
+      <span class="placeholder-icon"><mat-icon>movie</mat-icon></span>
+    </div>
+  </div>
 
   <div class="card-content">
 
@@ -15,7 +27,7 @@
 
     <p class="score">
       <ng-container *ngIf="anime.score; else emptyScore">
-        Score: ⭐ {{ anime.score }}
+        Score: <mat-icon class="score-star">star</mat-icon> {{ anime.score }}
       </ng-container>
 
       <ng-template #emptyScore>
@@ -30,7 +42,7 @@
       </button>
 
       <button class="favorite-btn" [class.active]="isFav" (click)="toggleFavorite(anime)">
-        {{ isFav ? '❤️ Favorite' : '🤍 Favorite' }}
+        <mat-icon>{{ isFav ? 'favorite' : 'favorite_border' }}</mat-icon> Favorite
       </button>
 
     </div>

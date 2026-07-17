@@ -1,1 +1,44 @@
-<p>loader works!</p>
+<div class="skeleton-container" *ngIf="type === 'card'">
+  <div class="skeleton-card" *ngFor="let i of skeletonArray">
+    <div class="skeleton-image shimmer"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title shimmer"></div>
+      <div class="skeleton-text shimmer"></div>
+      <div class="skeleton-text short shimmer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="skeleton-list" *ngIf="type === 'list'">
+  <div class="skeleton-list-item" *ngFor="let i of skeletonArray">
+    <div class="skeleton-image small shimmer"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title shimmer"></div>
+      <div class="skeleton-text shimmer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="skeleton-stats" *ngIf="type === 'stats'">
+  <div class="skeleton-stat-card" *ngFor="let i of skeletonArray">
+    <div class="skeleton-icon shimmer"></div>
+    <div class="skeleton-number shimmer"></div>
+    <div class="skeleton-label shimmer"></div>
+  </div>
+</div>
+
+<div class="skeleton-details" *ngIf="type === 'details'">
+  <div class="skeleton-details-card">
+    <div class="skeleton-image large shimmer"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title large shimmer"></div>
+      <div class="skeleton-text shimmer"></div>
+      <div class="skeleton-text shimmer"></div>
+      <div class="skeleton-text short shimmer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="skeleton-text-only" *ngIf="type === 'text'">
+  <div class="skeleton-line shimmer" *ngFor="let i of skeletonArray" [style.width.%]="getLineWidth(i)"></div>
+</div>
