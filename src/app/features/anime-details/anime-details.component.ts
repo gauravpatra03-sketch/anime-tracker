@@ -42,7 +42,8 @@ export class AnimeDetailsComponent implements OnInit {
           coverImage: media.coverImage,
           episodes: media.episodes,
           score: media.averageScore,
-          synopsis: media.description
+          synopsis: media.description,
+          genres: media.genres || []
         };
 
         this.storageService.addToRecentlyViewed(this.anime);
@@ -54,28 +55,23 @@ export class AnimeDetailsComponent implements OnInit {
   }
 
   addToWatchlist() {
-
     if (!this.anime) {
       return;
     }
 
     const animeToSave: Anime = {
       id: this.anime.id,
-
       title:
         typeof this.anime.title === 'string'
           ? this.anime.title
           : this.anime.title?.romaji || '',
-
       image:
         this.anime.coverImage?.large || '',
-
       episodes:
         this.anime.episodes,
-
       watchedEpisodes: 0,
-
-      status: 'Plan to Watch'
+      status: 'Plan to Watch',
+      genres: this.anime.genres || []
     };
 
     const added =
@@ -83,15 +79,13 @@ export class AnimeDetailsComponent implements OnInit {
         .addToWatchlist(animeToSave);
 
     if (added) {
-
       this.toastService.success(
-        `${this.getTitle()} added to Watchlist ✅`
+        `${this.getTitle()} added to Watchlist`
       );
     }
     else {
-
       this.toastService.warning(
-        `${this.getTitle()} already exists ⚠️`
+        `${this.getTitle()} already exists`
       );
     }
   }
@@ -111,6 +105,4 @@ export class AnimeDetailsComponent implements OnInit {
       ''
     );
   }
-
-
 }

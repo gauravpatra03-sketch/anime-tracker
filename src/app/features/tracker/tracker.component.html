@@ -2,7 +2,7 @@
 
   <div class="tracker-header glass-card">
 
-    <h1>📚 My Anime Tracker</h1>
+    <h1><mat-icon>menu_book</mat-icon> My Anime Tracker</h1>
 
     <p>
       Manage your watchlist and track your progress.
@@ -13,7 +13,7 @@
       <input
         type="text"
         [(ngModel)]="searchText"
-        placeholder="🔍 Search your watchlist..."
+        placeholder="Search your watchlist..."
       >
 
       <select [(ngModel)]="selectedStatus">
@@ -58,13 +58,13 @@
       <button class="export-btn"
         (click)="exportWatchlist()">
 
-        📤 Export
+        <mat-icon>file_upload</mat-icon> Export
 
       </button>
 
       <label class="import-btn">
 
-        📥 Import
+        <mat-icon>file_download</mat-icon> Import
 
         <input
           type="file"
@@ -79,14 +79,15 @@
 
   </div>
 
-  <div
+  <app-empty-state
     *ngIf="watchlist.length === 0"
-    class="empty-box"
+    icon="menu_book"
+    title="Your watchlist is empty"
+    message="Start tracking your anime journey by adding anime from the search page."
+    buttonText="Explore Anime"
+    [buttonLink]="'/search'"
   >
-
-    🎬 Your watchlist is empty.
-
-  </div>
+  </app-empty-state>
 
   <div class="tracker-grid">
 
@@ -157,6 +158,13 @@
       <div class="episode-buttons">
 
         <button
+          class="review-btn"
+          [routerLink]="['/anime', anime.id]"
+        >
+          <mat-icon>rate_review</mat-icon>
+        </button>
+
+        <button
           (click)="decreaseEpisode(anime)"
         >
           −
@@ -168,16 +176,14 @@
           +
         </button>
 
+        <button
+          class="remove-round-btn"
+          (click)="removeAnime(anime)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+
       </div>
-
-      <button
-        class="remove-btn"
-        (click)="removeAnime(anime)"
-      >
-
-        🗑 Remove
-
-      </button>
 
     </div>
 

@@ -1,0 +1,278 @@
+/* =========================
+   WATCH TIME HEATMAP COMPONENT
+   ========================= */
+
+.watch-time-heatmap-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.heatmap-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.header-icon {
+  font-size: 1.8rem;
+  color: #f7c948;
+}
+
+.heatmap-header h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 8px 0;
+}
+
+.heatmap-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  flex-basis: 100%;
+}
+
+/* =========================
+   STATS
+   ========================= */
+
+.heatmap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.heatmap-stat {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.heatmap-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f7c948;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* =========================
+   HEATMAP GRID
+   ========================= */
+
+.heatmap-grid-container {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.heatmap-grid {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.heatmap-row {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+.heatmap-row.header-row {
+  margin-bottom: 10px;
+}
+
+.hour-label {
+  width: 40px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.day-label {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.heatmap-cell {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.2);
+  border: 2px solid #f7c948;
+}
+
+/* =========================
+   LEGEND
+   ========================= */
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-label {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.legend-cells {
+  display: flex;
+  gap: 3px;
+}
+
+.legend-cell {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+/* =========================
+   NO DATA STATE
+   ========================= */
+
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 1rem;
+}
+
+.no-data p {
+  margin: 0;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 768px) {
+  .watch-time-heatmap-container {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .heatmap-header h3 {
+    font-size: 1.5rem;
+  }
+
+  .heatmap-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .heatmap-stat {
+    padding: 15px;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+  }
+
+  .hour-label {
+    width: 35px;
+    font-size: 0.7rem;
+  }
+
+  .day-label {
+    width: 35px;
+    font-size: 0.8rem;
+  }
+
+  .heatmap-cell {
+    width: 24px;
+    height: 24px;
+  }
+
+  .legend-cell {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .watch-time-heatmap-container {
+    padding: 15px;
+  }
+
+  .heatmap-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .hour-label {
+    width: 30px;
+    font-size: 0.65rem;
+  }
+
+  .day-label {
+    width: 30px;
+    font-size: 0.75rem;
+  }
+
+  .heatmap-cell {
+    width: 20px;
+    height: 20px;
+  }
+
+  .legend-cell {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}

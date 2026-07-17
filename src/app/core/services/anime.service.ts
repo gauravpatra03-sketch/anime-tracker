@@ -18,7 +18,14 @@ export class AnimeService {
 
   searchAnime(
     query: string,
-    page: number = 1
+    page: number = 1,
+    options: {
+      genre?: string;
+      sort?: string;
+      season?: string;
+      seasonYear?: number;
+      category?: string;
+    } = {}
   ) {
 
     const queryText =
@@ -26,8 +33,19 @@ export class AnimeService {
         .trim()
         .toLowerCase();
 
+    const genre =
+      options.genre?.trim() || '';
+    const sort =
+      options.sort?.trim() || '';
+    const season =
+      options.season?.trim() || '';
+    const seasonYear =
+      options.seasonYear || 0;
+    const category =
+      options.category?.trim() || '';
+
     const cacheKey =
-      `${queryText}-${page}`;
+      `${queryText}-${page}-${genre}-${sort}-${season}-${seasonYear}-${category}`;
 
     if (
       this.searchCache.has(cacheKey)
@@ -37,18 +55,51 @@ export class AnimeService {
       );
     }
 
+    // Build the media filter arguments dynamically
+    const filterArgs: string[] = [
+      'type: ANIME'
+    ];
+
+    if (queryText) {
+      filterArgs.push('search: $search');
+    }
+
+    if (genre) {
+      filterArgs.push('genre_in: [$genre]');
+    }
+
+    if (season && seasonYear) {
+      filterArgs.push('season: $season');
+      filterArgs.push('seasonYear: $seasonYear');
+    }
+
+    const sortArg = sort
+      ? `sort: ${sort}`
+      : '';
+
+    // Build variable declarations dynamically to only include used variables
+    const varDeclarations: string[] = [];
+    if (queryText) {
+      varDeclarations.push('$search: String');
+    }
+    varDeclarations.push('$page: Int');
+    if (genre) {
+      varDeclarations.push('$genre: String');
+    }
+    if (season && seasonYear) {
+      varDeclarations.push('$season: MediaSeason');
+      varDeclarations.push('$seasonYear: Int');
+    }
+
     const gqlQuery = `
-    query (
-      $search: String,
-      $page: Int
-    ) {
+    query (${varDeclarations.join(',\n      ')}) {
       Page(
         page: $page,
-        perPage: 10
+        perPage: 20
       ) {
         media(
-          search: $search,
-          type: ANIME
+          ${filterArgs.join('\n          ')}
+          ${sortArg}
         ) {
           id
           title {
@@ -65,14 +116,28 @@ export class AnimeService {
     }
   `;
 
+    const variables: any = {
+      page: page
+    };
+
+    if (queryText) {
+      variables.search = queryText;
+    }
+
+    if (genre) {
+      variables.genre = genre;
+    }
+
+    if (season && seasonYear) {
+      variables.season = season;
+      variables.seasonYear = seasonYear;
+    }
+
     return this.http.post<any>(
       'https://graphql.anilist.co',
       {
         query: gqlQuery,
-        variables: {
-          search: queryText,
-          page: page
-        }
+        variables
       }
     ).pipe(
 

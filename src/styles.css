@@ -1,4 +1,14 @@
 /* =========================
+   GOOGLE FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Almendra+Display&display=swap');
+
+/* =========================
+   ANGULAR MATERIAL THEME
+========================= */
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* =========================
    GLOBAL VARIABLES
 ========================= */
 
@@ -22,6 +32,10 @@
    GLOBAL BODY
 ========================= */
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
 
   margin: 0;
@@ -38,6 +52,51 @@ body {
     );
 
   min-height: 100vh;
+  
+  overflow-y: visible;
+}
+
+/* Ensure proper scrolling on all pages */
+app-root,
+app-home,
+app-search,
+app-anime-details,
+app-tracker,
+app-statistics,
+app-favorites,
+app-recently-viewed,
+app-continue-watching,
+app-profile {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+/* For Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+/* Hide scrollbar for IE and older browsers */
+body {
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dark mode - also hide scrollbar */
+body.dark-theme {
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
 }
 
 /* =========================
@@ -356,15 +415,15 @@ body.dark-theme app-navbar a:hover {
   color: white !important;
 }
 
-body.dark-theme app-navbar a.active,
-body.dark-theme app-navbar a.router-link-active {
+body.dark-theme app-navbar .nav-links a.active,
+body.dark-theme app-navbar .nav-links a.router-link-active {
 
   background: #7c5cff !important;
 
   color: white !important;
 }
 
-body.dark-theme app-navbar button {
+body.dark-theme app-navbar .nav-actions button {
 
   background: #7c5cff !important;
 
@@ -400,6 +459,46 @@ body.dark-theme app-navbar .logo {
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent  !important;
 }
+
+/* ==========================
+   MOBILE BOTTOM NAV - DARK MODE
+   Active item: colour the icon/text only (no full violet fill),
+   bar background stays dark.
+   ========================== */
+
+body.dark-theme .mobile-bottom-nav a.active,
+body.dark-theme .mobile-bottom-nav a.router-link-active {
+
+  color: #7c5cff !important;
+  background: transparent !important;
+}
+
+body.dark-theme .mobile-bottom-nav a.active mat-icon,
+body.dark-theme .mobile-bottom-nav a.router-link-active mat-icon {
+
+  color: #7c5cff !important;
+}
+
+body.dark-theme .mobile-bottom-nav .more-btn {
+
+  background: transparent !important;
+}
+
+body.dark-theme .mobile-bottom-nav .more-btn mat-icon {
+
+  color: inherit;
+}
+
+body.dark-theme .mobile-bottom-nav .more-btn.active {
+
+  color: #7c5cff !important;
+}
+
+body.dark-theme .mobile-bottom-nav .more-btn.active mat-icon {
+
+  color: #7c5cff !important;
+}
+
 /* ===========================
    STATISTICS DARK MODE
 =========================== */
@@ -445,7 +544,7 @@ body.dark-theme app-statistics .stat-card h3 {
 
 body.dark-theme app-statistics .stat-card h2 {
 
-  color: white !important;
+  color: #7c5cff !important;
 }
 
 body.dark-theme app-statistics .completion-card h2 {
@@ -519,9 +618,7 @@ body.dark-theme .search-box input {
   color: white !important;
 }
 
-body.dark-theme
-body.search-box input::placeholder {
-
+body.dark-theme .search-box input::placeholder {
   color: #cfcfcf !important;
 }
 
@@ -531,11 +628,57 @@ body.dark-theme .load-more {
   background: #7c5cff !important;
 
   color: white !important;
+
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.3) !important;
+}
+
+.dark-theme .search-box button:hover {
+  box-shadow: 0 12px 30px rgba(124, 92, 255, 0.5) !important;
+}
+
+/* Filter options dark mode */
+body.dark-theme .filter-select {
+  background: rgba(35, 35, 55, 0.8) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .filter-select:hover {
+  box-shadow: 0 6px 16px rgba(124, 92, 255, 0.25) !important;
+}
+
+body.dark-theme .chip {
+  border: 1px solid rgba(124, 92, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f0f0f0 !important;
+}
+
+body.dark-theme .chip.active {
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  color: white !important;
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.5) !important;
+}
+
+body.dark-theme .clear-filters-btn {
+  background: rgba(255, 107, 107, 0.2) !important;
+  color: #ff6b6b !important;
+}
+
+body.dark-theme .clear-filters-btn:hover {
+  background: rgba(255, 107, 107, 0.3) !important;
+  color: #ff6b6b !important;
+}
+
+body.dark-theme .hint {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .loading {
+  color: #d5d5d5 !important;
 }
 
 /* =========================
    ANIME DETAILS DARK MODE
-========================= */
+   ========================= */
 
 body.dark-theme .details-card {
 
@@ -610,6 +753,10 @@ body.dark-theme .watchlist-btn {
   color: white !important;
 }
 
+body.dark-theme .watchlist-btn:hover {
+
+  box-shadow: 0 8px 25px rgba(124, 92, 255, 0.5) !important;
+}
 
 /* =====================
    FAVORITES DARK MODE
@@ -1129,9 +1276,434 @@ body.dark-theme
     #7c5cff !important;
 
   color: white !important;
+
+  width: 44px !important;
+
+  height: 44px !important;
+
+  border-radius: 50% !important;
+
+  font-size: 20px !important;
 }
 
+.dark-theme
+.review-btn,
+.dark-theme
+.remove-round-btn {
 
+  background: transparent !important;
+
+  color: white !important;
+}
+
+.dark-theme
+.review-btn mat-icon,
+.dark-theme
+.remove-round-btn mat-icon {
+
+  color: white !important;
+}
+
+.dark-theme .progress-fill {
+
+  background:
+    linear-gradient(
+      90deg,
+      #7c5cff,
+      #9f7aea
+    ) !important;
+
+  box-shadow:
+    0 0 18px
+    rgba(
+      124,
+      92,
+      255,
+      0.8
+    ) !important;
+}
+
+.dark-theme .progress-text {
+  color: white !important;
+}
+
+/* =========================
+   TRACKER DARK MODE - MOBILE
+   Keep icons round and fit all four in one row
+   ========================= */
+
+@media (max-width: 768px) {
+
+  .dark-theme .episode-buttons {
+
+    gap: 5px !important;
+
+    margin-top: 10px !important;
+  }
+
+  .dark-theme .episode-buttons button,
+  .dark-theme .review-btn,
+  .dark-theme .remove-round-btn {
+
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+  }
+}
+
+/* Removed episode-controls - using simple flex layout */
+
+/* =========================
+   SHARED COMPONENTS DARK MODE
+   ========================= */
+
+/* Episode Notes */
+body.dark-theme .notes-header h3 {
+  color: #ffffff !important;
+}
+
+body.dark-theme .notes-subtitle {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .form-group label {
+  color: #ffffff !important;
+}
+
+body.dark-theme .form-group select,
+body.dark-theme .form-group textarea {
+  background: rgba(30, 30, 50, 0.8);
+  color: #ffffff;
+  border-color: rgba(124, 92, 255, 0.3) !important;
+}
+
+body.dark-theme .form-group select:focus,
+body.dark-theme .form-group textarea:focus {
+  outline: none !important;
+  border-color: #6545f6 !important;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.3) !important;
+}
+
+body.dark-theme .notes-list h4 {
+  color: #ffffff !important;
+}
+
+body.dark-theme .note-item {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border-color: rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .note-text {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .no-notes {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .cancel-btn {
+  background: rgba(30, 30, 50, 0.6);
+  color: #d5d5d5 !important;
+  border-color: rgba(124, 92, 255, 0.3) !important;
+}
+
+body.dark-theme .cancel-btn:hover {
+  background: rgba(30, 30, 50, 0.9) !important;
+}
+
+body.dark-theme .save-btn {
+  color: white !important;
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  box-shadow: 0 4px 15px rgba(124, 92, 255, 0.3) !important;
+}
+
+body.dark-theme .save-btn:hover {
+  box-shadow: 0 8px 25px rgba(124, 92, 255, 0.5) !important;
+}
+
+body.dark-theme .episode-badge {
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .edit-btn {
+  background: rgba(124, 92, 255, 0.15) !important;
+  color: #a78bfa !important;
+}
+
+body.dark-theme .edit-btn:hover {
+  background: rgba(124, 92, 255, 0.25) !important;
+}
+
+/* Skeleton Loader */
+body.dark-theme .skeleton-card,
+body.dark-theme .skeleton-list-item,
+body.dark-theme .skeleton-stat-card,
+body.dark-theme .skeleton-details-card {
+  background: rgba(30, 30, 50, 0.5) !important;
+}
+
+body.dark-theme .skeleton-image,
+body.dark-theme .skeleton-title,
+body.dark-theme .skeleton-text,
+body.dark-theme .skeleton-icon,
+body.dark-theme .skeleton-number,
+body.dark-theme .skeleton-label,
+body.dark-theme .skeleton-line {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme .shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 92, 255, 0.2),
+    transparent
+  ) !important;
+}
+
+/* Tooltip */
+body.dark-theme .tooltip-content {
+  background: rgba(25, 25, 45, 0.95) !important;
+  border-color: rgba(124, 92, 255, 0.4) !important;
+}
+
+/* Empty State */
+body.dark-theme .empty-state-title {
+  color: #ffffff !important;
+}
+
+body.dark-theme .empty-state-message {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .empty-state-button {
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  color: white !important;
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.3) !important;
+}
+
+body.dark-theme .empty-state-button:hover {
+  box-shadow: 0 12px 30px rgba(124, 92, 255, 0.5) !important;
+}
+
+/* Error State */
+body.dark-theme .error-state-title {
+  color: #ffffff !important;
+}
+
+body.dark-theme .error-state-message {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .error-state-button {
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  box-shadow: 0 8px 20px rgba(255, 107, 129, 0.3) !important;
+}
+
+body.dark-theme .error-state-button:hover {
+  box-shadow: 0 12px 30px rgba(255, 107, 129, 0.5) !important;
+}
+
+/* Genre Distribution */
+body.dark-theme .genre-header h3 {
+  color: #ffffff !important;
+}
+
+body.dark-theme .genre-subtitle {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .genre-name {
+  color: #ffffff !important;
+}
+
+body.dark-theme .genre-count {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .stat-value {
+  color: #7c5cff !important;
+}
+
+body.dark-theme .stat-label {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .no-data {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .stat-box {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border-color: rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .stat-box:hover {
+  background: rgba(30, 30, 50, 0.8) !important;
+}
+
+/* Watch Time Heatmap */
+body.dark-theme .heatmap-header h3 {
+  color: #ffffff !important;
+}
+
+body.dark-theme .heatmap-subtitle {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .heatmap-stat {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border-color: rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .heatmap-stat:hover {
+  background: rgba(30, 30, 50, 0.8) !important;
+}
+
+body.dark-theme .hour-label {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .day-label {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .legend-label {
+  color: #d5d5d5 !important;
+}
+
+/* Watch History Timeline */
+body.dark-theme .history-header h3 {
+  color: #ffffff !important;
+}
+
+body.dark-theme .event-title {
+  color: #ffffff !important;
+}
+
+body.dark-theme .event-time {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .event-description {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .no-history {
+  color: #d5d5d5 !important;
+}
+
+body.dark-theme .timeline-content {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border-color: rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .timeline-content:hover {
+  background: rgba(30, 30, 50, 0.8) !important;
+}
+
+body.dark-theme .clear-btn {
+  background: rgba(255, 107, 107, 0.15) !important;
+  border-color: rgba(255, 107, 107, 0.4) !important;
+  border-color: rgba(255, 107, 107, 0.4) !important;
+}
+
+/* =========================
+   STATISTICS PAGE COMPONENTS - CONTAINER DARK MODE
+   ========================= */
+
+/* Genre Distribution Container */
+body.dark-theme app-genre-distribution .genre-distribution-container,
+body.dark-theme .genre-distribution-container {
+  background: rgba(25, 25, 45, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Watch Time Heatmap Container */
+body.dark-theme app-watch-time-heatmap .watch-time-heatmap-container,
+body.dark-theme .watch-time-heatmap-container {
+  background: rgba(25, 25, 45, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Watch History Timeline Container */
+body.dark-theme app-watch-history-timeline .watch-history-container,
+body.dark-theme .watch-history-container {
+  background: rgba(25, 25, 45, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Timeline Marker */
+body.dark-theme .timeline-marker {
+  background: #2a2a2a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Genre Bar Container */
+body.dark-theme .genre-bar-container {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Stat Box in Genre Distribution */
+body.dark-theme .genre-stats .stat-box {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border: 1px solid rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .genre-stats .stat-box:hover {
+  background: rgba(30, 30, 50, 0.8) !important;
+}
+
+/* Heatmap Stat Box */
+body.dark-theme .heatmap-stats .heatmap-stat {
+  background: rgba(30, 30, 50, 0.6) !important;
+  border: 1px solid rgba(124, 92, 255, 0.2) !important;
+}
+
+body.dark-theme .heatmap-stats .heatmap-stat:hover {
+  background: rgba(30, 30, 50, 0.8) !important;
+}
+
+/* Legend Cells */
+body.dark-theme .legend-cells .legend-cell {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Statistics Page Glass Cards */
+body.dark-theme app-statistics .statistics-header,
+body.dark-theme app-statistics .insight-box,
+body.dark-theme app-statistics .chart-card {
+  background: rgba(25, 25, 45, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Statistics Header */
+body.dark-theme app-statistics .statistics-header h1 {
+  color: #ffffff !important;
+}
+
+body.dark-theme app-statistics .statistics-header p {
+  color: #d5d5d5 !important;
+}
+
+/* Insight Box */
+body.dark-theme app-statistics .insight-box h3 {
+  color: #ffffff !important;
+}
+
+body.dark-theme app-statistics .insight-box p {
+  color: #d5d5d5 !important;
+}
+
+/* Chart Card */
+body.dark-theme app-statistics .chart-card h2 {
+  color: #ffffff !important;
+}
 
 .anime-grid {
 
@@ -1162,4 +1734,107 @@ body.dark-theme
     padding-bottom: 100px;
   }
 
+}
+
+/* =========================
+   TOAST DARK MODE
+   ========================= */
+
+body.dark-theme .toast {
+  background: rgba(30, 30, 50, 0.9) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .confirm {
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .success {
+  background: rgba(46, 204, 113, 0.9) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .error {
+  background: rgba(231, 76, 60, 0.9) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .warning {
+  background: rgba(241, 196, 15, 0.95) !important;
+  color: #222 !important;
+}
+
+body.dark-theme .info {
+  background: rgba(52, 152, 219, 0.9) !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .toast-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+body.dark-theme .confirm-btn {
+  background: rgba(124, 92, 255, 0.8);
+  color: #ffffff;
+}
+
+body.dark-theme .confirm-btn:hover {
+  background: rgba(124, 92, 255, 0.9);
+}
+
+body.dark-theme .cancel-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #d5d5d5;
+}
+
+body.dark-theme .cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================
+   CONTINUE WATCHING - STREAMING SELECT DARK MODE
+   ========================= */
+
+body.dark-theme .streaming-select {
+  background: linear-gradient(135deg, #7c5cff, #6545f6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px rgba(124, 92, 255, 0.45) !important;
+}
+
+body.dark-theme .streaming-select:hover {
+  box-shadow: 0 18px 35px rgba(124, 92, 255, 0.65) !important;
+}
+
+body.dark-theme .streaming-select option {
+  background: #1e1e1e !important;
+  color: #ffffff !important;
+}
+
+/* =========================
+   MATERIAL ICONS (MatIcon)
+   ========================= */
+
+mat-icon {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+/* Default sizing so icons sit nicely inline with text */
+mat-icon.mat-icon {
+  width: 1em;
+  height: 1em;
+  font-size: 1.4rem;
 }

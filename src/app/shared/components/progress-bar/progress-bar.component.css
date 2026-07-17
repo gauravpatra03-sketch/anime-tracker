@@ -116,19 +116,6 @@
     2s infinite;
 }
 
-.episode-info {
-
-  text-align: center;
-  margin-top: 8px;
-
-  font-size: 13px;
-  color: #666;
-}
-
-.dark-theme .episode-info {
-  color: #d5d5d5;
-}
-
 @keyframes pulseBar {
 
   0% {

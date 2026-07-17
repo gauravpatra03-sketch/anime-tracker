@@ -265,3 +265,134 @@
   }
 
 }
+
+.no-results {
+  text-align: center;
+  margin: 60px auto;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.dark-theme .no-results {
+  color: #dddddd;
+}
+
+.scroll-sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+/* ---------- Filter bar ---------- */
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid rgba(247, 201, 72, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  color: #222;
+  padding: 9px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.dark-theme .chip {
+  color: #f0f0f0;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #f7c948, #f5b301);
+  color: #222;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(247, 201, 72, 0.4);
+}
+
+.filter-selects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-select {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  color: #222;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.filter-select:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.clear-filters-btn {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 50px;
+  background: rgba(214, 48, 49, 0.9);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.clear-filters-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(214, 48, 49, 0.4);
+}
+
+@media (max-width: 768px) {
+
+  .filter-selects {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-select,
+  .clear-filters-btn {
+    width: 100%;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}
+
+.hint {
+  text-align: center;
+  margin: 20px auto;
+  font-size: 1rem;
+  color: #666;
+}
+

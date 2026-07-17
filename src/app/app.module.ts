@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgChartsModule } from 'ng2-charts';
+import { MatIconModule } from '@angular/material/icon';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -21,6 +22,15 @@ import { RecentlyViewedComponent } from './features/recently-viewed/recently-vie
 import { ContinueWatchingComponent } from './features/continue-watching/continue-watching.component';
 import { ProfileComponent } from './features/profile/profile.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
+import { EmptyStateComponent } from './shared/components/empty-state/empty-state.component';
+import { ErrorStateComponent } from './shared/components/error-state/error-state.component';
+import { TooltipComponent } from './shared/components/tooltip/tooltip.component';
+import { EpisodeNotesComponent } from './shared/components/episode-notes/episode-notes.component';
+import { GenreDistributionComponent } from './shared/components/genre-distribution/genre-distribution.component';
+import { WatchHistoryTimelineComponent } from './shared/components/watch-history-timeline/watch-history-timeline.component';
+import { WatchTimeHeatmapComponent } from './shared/components/watch-time-heatmap/watch-time-heatmap.component';
+import { VirtualScrollContainerComponent } from './shared/components/virtual-scroll-container/virtual-scroll-container.component';
+import { LazyLoadImageDirective } from './shared/directives/lazy-load-image.directive';
 
 @NgModule({
   declarations: [
@@ -45,7 +55,17 @@ import { ToastComponent } from './shared/components/toast/toast.component';
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
-    NgChartsModule
+    NgChartsModule,
+    EmptyStateComponent,
+    ErrorStateComponent,
+    TooltipComponent,
+    EpisodeNotesComponent,
+    GenreDistributionComponent,
+    WatchHistoryTimelineComponent,
+    WatchTimeHeatmapComponent,
+    VirtualScrollContainerComponent,
+    LazyLoadImageDirective,
+    MatIconModule
   ],
   providers: [],
   bootstrap: [AppComponent],

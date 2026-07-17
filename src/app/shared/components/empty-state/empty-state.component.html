@@ -1,0 +1,18 @@
+<div class="empty-state-container">
+  <div class="empty-state-icon">
+    <mat-icon class="icon-emoji">{{ icon }}</mat-icon>
+    <div class="icon-glow"></div>
+  </div>
+
+  <h2 class="empty-state-title">{{ title }}</h2>
+
+  <p class="empty-state-message">{{ message }}</p>
+
+  <button
+    *ngIf="buttonText && buttonLink"
+    class="empty-state-button"
+    [routerLink]="buttonLink"
+  >
+    {{ buttonText }}
+  </button>
+</div>

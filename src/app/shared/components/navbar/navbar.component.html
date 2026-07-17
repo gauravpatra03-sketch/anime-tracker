@@ -1,6 +1,6 @@
 <nav class="desktop-nav">
   <div class="logo" routerLink="/">
-    ✨ AniVault
+    <img class="logo-img" [src]="themeService.isDarkMode ? 'assets/images/NoFace2.png' : 'assets/images/NoFace1.png'" alt="AniVault logo"> <span class="hero-title">AniVault</span>
   </div>
 
   <div class="nav-links">
@@ -14,7 +14,7 @@
     </a>
 
     <a routerLink="/recent" routerLinkActive="active">
-      🔥 Recently Viewed
+      Recently Viewed
     </a>
 
     <a routerLink="/tracker" routerLinkActive="active">
@@ -26,11 +26,11 @@
     </a>
 
     <a routerLink="/favorites" routerLinkActive="active">
-      ❤️ Favorites ({{ favoritesCount }})
+      Favorites
     </a>
 
     <a routerLink="/continue-watching" routerLinkActive="active">
-      ▶️ Continue Watching
+      Continue Watching
     </a>
 
   </div>
@@ -39,9 +39,7 @@
 
     <button class="theme-btn" (click)="themeService.toggleTheme()">
 
-      {{ themeService.isDarkMode
-      ? '☀️'
-      : '🌙' }}
+      <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
 
     </button>
 
@@ -49,9 +47,7 @@
 
       <img *ngIf="avatar" [src]="avatar">
 
-      <span *ngIf="!avatar">
-        👤
-      </span>
+      <mat-icon *ngIf="!avatar">person</mat-icon>
 
     </div>
 
@@ -61,14 +57,14 @@
 <nav class="mobile-topbar">
 
   <div class="logo" routerLink="/">
-    ✨ AniVault
+    <img class="logo-img" [src]="themeService.isDarkMode ? 'assets/images/NoFace2.png' : 'assets/images/NoFace1.png'" alt="AniVault logo"> <span class="hero-title">AniVault</span>
   </div>
 
   <div class="nav-actions">
 
     <button class="theme-btn" (click)="themeService.toggleTheme()">
 
-      {{ themeService.isDarkMode ? '☀️' : '🌙' }}
+      <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
 
     </button>
 
@@ -76,9 +72,7 @@
 
       <img *ngIf="avatar" [src]="avatar">
 
-      <span *ngIf="!avatar">
-        👤
-      </span>
+      <mat-icon *ngIf="!avatar">person</mat-icon>
 
     </div>
 
@@ -88,29 +82,29 @@
 
 <div class="mobile-bottom-nav">
 
-  <a routerLink="/">
-    <span>🏠</span>
+  <a routerLink="/" routerLinkActive="active">
+    <mat-icon>home</mat-icon>
     <small>Home</small>
   </a>
 
-  <a routerLink="/search">
-    <span>🔍</span>
+  <a routerLink="/search" routerLinkActive="active">
+    <mat-icon>search</mat-icon>
     <small>Search</small>
   </a>
 
-  <a routerLink="/tracker">
-    <span>📚</span>
+  <a routerLink="/tracker" routerLinkActive="active">
+    <mat-icon>menu_book</mat-icon>
     <small>Track</small>
   </a>
 
-  <a routerLink="/favorites">
-    <span>❤️</span>
+  <a routerLink="/favorites" routerLinkActive="active">
+    <mat-icon>favorite</mat-icon>
     <small>Fav</small>
   </a>
 
-  <button class="more-btn" (click)="toggleMoreMenu()">
+  <button class="more-btn" (click)="toggleMoreMenu()" [class.active]="showMore">
 
-    <span>☰</span>
+    <mat-icon>menu</mat-icon>
     <small>More</small>
 
   </button>
@@ -120,19 +114,19 @@
 <div class="more-menu" *ngIf="showMore">
 
   <a routerLink="/recent">
-    🔥 Recent
+    <mat-icon>history</mat-icon> Recent
   </a>
 
   <a routerLink="/continue-watching">
-    ▶️ Continue
+    <mat-icon>play_circle</mat-icon> Continue
   </a>
 
   <a routerLink="/statistics">
-    📊 Statistics
+    <mat-icon>bar_chart</mat-icon> Statistics
   </a>
 
   <a routerLink="/profile">
-    👤 Profile
+    <mat-icon>person</mat-icon> Profile
   </a>
 
 </div>

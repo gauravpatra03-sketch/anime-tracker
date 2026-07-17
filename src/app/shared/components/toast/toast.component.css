@@ -32,6 +32,61 @@
   animation:
     slideIn
     0.4s ease;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.toast-message {
+  flex: 1;
+}
+
+.toast-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.toast-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+}
+
+.confirm-btn:hover {
+  background: white;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.confirm {
+  background:
+    rgba(
+      241,
+      196,
+      15,
+      0.95
+    );
+  color: #222;
 }
 
 .success {

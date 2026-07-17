@@ -2,7 +2,7 @@
 
     <div class="statistics-header glass-card">
 
-        <h1>Anime Statistics 📊</h1>
+        <h1>Anime Statistics <mat-icon>bar_chart</mat-icon></h1>
 
         <p>
             Monitor your anime journey and track your progress.
@@ -13,45 +13,45 @@
     <div class="stats-grid">
 
         <div class="stat-card">
-            <h3>📺 Total Anime</h3>
-            <h2>{{ totalAnime }}</h2>
+            <h3><mat-icon>tv</mat-icon> Total Anime</h3>
+            <h2>{{ animatedTotalAnime }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>🎬 Episodes Watched</h3>
-            <h2>{{ episodesWatched }}</h2>
+            <h3><mat-icon>movie</mat-icon> Episodes Watched</h3>
+            <h2>{{ animatedEpisodesWatched }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>👀 Watching</h3>
-            <h2>{{ watching }}</h2>
+            <h3><mat-icon>visibility</mat-icon> Watching</h3>
+            <h2>{{ animatedWatching }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>✅ Completed</h3>
-            <h2>{{ completed }}</h2>
+            <h3><mat-icon>check_circle</mat-icon> Completed</h3>
+            <h2>{{ animatedCompleted }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>📝 Plan To Watch</h3>
-            <h2>{{ planToWatch }}</h2>
+            <h3><mat-icon>playlist_play</mat-icon> Plan To Watch</h3>
+            <h2>{{ animatedPlanToWatch }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>❌ Dropped</h3>
-            <h2>{{ dropped }}</h2>
+            <h3><mat-icon>cancel</mat-icon> Dropped</h3>
+            <h2>{{ animatedDropped }}</h2>
         </div>
 
         <div class="stat-card completion-card">
-            <h3>📈 Completion</h3>
-            <h2>{{ completionPercentage }}%</h2>
+            <h3><mat-icon>auto_graph</mat-icon> Completion</h3>
+            <h2>{{ animatedCompletionPercentage }}%</h2>
         </div>
 
     </div>
 
     <div class="insight-box glass-card">
 
-        <h3>📊 Insight</h3>
+        <h3><mat-icon>bar_chart</mat-icon> Insight</h3>
 
         <p *ngIf="completionPercentage < 30">
             You're just getting started. Keep watching!
@@ -73,16 +73,34 @@
     <div class="chart-card glass-card">
 
         <h2>
-            Watchlist Status Distribution 📊
+            Watchlist Status Distribution <mat-icon>bar_chart</mat-icon>
         </h2>
 
         <div class="chart-container">
 
-            <canvas baseChart [data]="pieChartData" [type]="pieChartType" [options]="pieChartOptions">
-            </canvas>
+        <canvas baseChart [data]="pieChartData" [type]="pieChartType" [options]="pieChartOptions">
+        </canvas>
 
         </div>
 
     </div>
+
+    <app-genre-distribution
+      *ngIf="watchlist.length > 0"
+      [watchlist]="watchlist"
+      [topN]="10"
+    >
+    </app-genre-distribution>
+
+    <app-watch-time-heatmap
+      [daysToShow]="90"
+    >
+    </app-watch-time-heatmap>
+
+    <app-watch-history-timeline
+      [limit]="20"
+      [showAll]="false"
+    >
+    </app-watch-history-timeline>
 
 </div>

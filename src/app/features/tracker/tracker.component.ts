@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { StorageService } from 'src/app/core/services/storage.service';
+import { WatchHistoryService } from 'src/app/core/services/watch-history.service';
 import { Anime } from 'src/app/models/anime.model';
 import { ToastService } from 'src/app/core/services/toast.service';
 
@@ -18,6 +19,7 @@ export class TrackerComponent {
 
   constructor(
     private storageService: StorageService,
+    private watchHistoryService: WatchHistoryService,
     private toastService: ToastService
   ) { }
 
@@ -29,30 +31,35 @@ export class TrackerComponent {
   }
 
   increaseEpisode(anime: Anime) {
-
     if (
       (anime.watchedEpisodes ?? 0) <
       (anime.episodes ?? 0)
     ) {
-
+      const previousWatched = anime.watchedEpisodes ?? 0;
       anime.watchedEpisodes =
         (anime.watchedEpisodes ?? 0) + 1;
       this.toastService.success(
-        `${this.getTitle(anime)}
-  - Episode
-  ${anime.watchedEpisodes}
-  watched ✅`
+        `${this.getTitle(anime)} - Episode ${anime.watchedEpisodes} watched`
       );
+
+      this.syncStatus(anime);
+
+      // Record history event
+      this.watchHistoryService.addEvent({
+        animeId: anime.id,
+        animeTitle: this.getTitle(anime),
+        animeImage: this.getImage(anime),
+        eventType: 'progress',
+        episodeNumber: anime.watchedEpisodes,
+        totalEpisodes: anime.episodes
+      });
 
       if (
         anime.watchedEpisodes ===
         anime.episodes
       ) {
-
-        anime.status = 'Completed';
-
         this.toastService.success(
-          `${this.getTitle(anime)} completed 🎉`
+          `${this.getTitle(anime)} completed`
         );
       }
 
@@ -61,60 +68,66 @@ export class TrackerComponent {
   }
 
   decreaseEpisode(anime: Anime) {
-
     if (
       (anime.watchedEpisodes ?? 0) > 0
     ) {
-
       anime.watchedEpisodes =
         (anime.watchedEpisodes ?? 0) - 1;
       this.toastService.info(
-        `${this.getTitle(anime)}
-  reverted to Episode
-  ${anime.watchedEpisodes}`
+        `${this.getTitle(anime)} reverted to Episode ${anime.watchedEpisodes}`
       );
+
+      this.syncStatus(anime);
 
       this.storageService.updateAnime(anime);
     }
   }
 
-  updateStatus(anime: Anime) {
+  syncStatus(anime: Anime) {
+    const watched =
+      anime.watchedEpisodes ?? 0;
+    const total =
+      anime.episodes ?? 0;
 
+    if (total > 0 && watched === total) {
+      anime.status = 'Completed';
+    } else if (watched === 0) {
+      anime.status = 'Plan to Watch';
+    } else {
+      anime.status = 'Watching';
+    }
+  }
+
+  updateStatus(anime: Anime) {
     this.storageService
       .updateAnime(anime);
 
     this.toastService.info(
-      `${this.getTitle(anime)}
-    marked as
-    ${anime.status}`
+      `${this.getTitle(anime)} marked as ${anime.status}`
     );
   }
 
   removeAnime(anime: Anime) {
-
     this.storageService
       .removeAnime(
         anime.id
       );
 
     this.toastService.error(
-      `${this.getTitle(anime)}
-    removed from Watchlist 🗑️`
+      `${this.getTitle(anime)} removed from Watchlist`
     );
   }
 
   exportWatchlist() {
-
     this.storageService
       .exportWatchlist();
 
     this.toastService.success(
-      'Watchlist exported 💾'
+      'Watchlist exported'
     );
   }
 
   onImport(event: Event) {
-
     const input =
       event.target as HTMLInputElement;
 
@@ -132,9 +145,7 @@ export class TrackerComponent {
       new FileReader();
 
     reader.onload = () => {
-
       try {
-
         const animes =
           JSON.parse(
             reader.result as string
@@ -143,13 +154,12 @@ export class TrackerComponent {
         this.storageService
           .importWatchlist(animes);
         this.toastService.success(
-          'Watchlist imported successfully 📂'
+          'Watchlist imported successfully'
         );
 
       } catch {
-
         this.toastService.error(
-          'Invalid JSON file ❌'
+          'Invalid JSON file'
         );
       }
     };
@@ -158,7 +168,6 @@ export class TrackerComponent {
   }
 
   getTitle(anime: Anime): string {
-
     if (
       typeof anime.title === 'string'
     ) {
@@ -173,7 +182,6 @@ export class TrackerComponent {
   }
 
   getImage(anime: Anime): string {
-
     return (
       anime.coverImage?.large ||
       anime.image ||
@@ -182,11 +190,9 @@ export class TrackerComponent {
   }
 
   getFilteredWatchlist(): Anime[] {
-
     const filtered =
       this.watchlist.filter(
         (anime: Anime) => {
-
           const title =
             this.getTitle(anime);
 
@@ -211,7 +217,6 @@ export class TrackerComponent {
 
     filtered.sort(
       (a: Anime, b: Anime) => {
-
         const titleA =
           this.getTitle(a);
 
@@ -221,7 +226,6 @@ export class TrackerComponent {
         switch (
         this.sortOption
         ) {
-
           case 'title-asc':
             return titleA
               .localeCompare(

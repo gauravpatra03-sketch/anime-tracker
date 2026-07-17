@@ -30,4 +30,8 @@ export class ToastComponent {
         }
       );
   }
+
+  onConfirm(result: boolean): void {
+    this.toastService.confirmResponse(result);
+  }
 }

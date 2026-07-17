@@ -1,0 +1,29 @@
+<div class="watch-history-container">
+  <div class="history-header">
+    <h3><mat-icon>calendar_month</mat-icon> Watch History</h3>
+    <button class="clear-btn" (click)="clearHistory()" *ngIf="events.length > 0">
+      Clear History
+    </button>
+  </div>
+
+  <div class="timeline" *ngIf="events.length > 0">
+    <div class="timeline-item" *ngFor="let event of events; let i = index">
+      <div class="timeline-marker">
+        <mat-icon class="marker-icon">{{ getEventIcon(event.eventType) }}</mat-icon>
+      </div>
+      
+      <div class="timeline-content">
+        <div class="event-header">
+          <span class="event-title">{{ event.animeTitle }}</span>
+          <span class="event-time">{{ formatDate(event.timestamp) }}</span>
+        </div>
+        
+        <p class="event-description">{{ getEventDescription(event) }}</p>
+       </div>
+    </div>
+  </div>
+
+  <div class="no-history" *ngIf="events.length === 0">
+    <p><mat-icon>inbox</mat-icon> No watch history yet. Start watching anime to see your timeline!</p>
+  </div>
+</div>

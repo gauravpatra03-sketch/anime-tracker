@@ -4,7 +4,7 @@
     class="back-btn"
     (click)="goBack()"
   >
-    ← Back to Search
+    ← Back
   </button>
 
   <div
@@ -30,12 +30,12 @@
       <div class="meta-info">
 
         <div class="meta-box">
-          📺 {{ anime.episodes || 'Unknown' }}
+          <mat-icon>tv</mat-icon> {{ anime.episodes || 'Unknown' }}
           Episodes
         </div>
 
         <div class="meta-box">
-          ⭐ {{ anime.score || 'N/A' }}
+          <mat-icon>star</mat-icon> {{ anime.score || 'N/A' }}
         </div>
 
       </div>
@@ -53,10 +53,18 @@
         class="watchlist-btn"
         (click)="addToWatchlist()"
       >
-        ➕ Add to Watchlist
+        <mat-icon>add</mat-icon> Add to Watchlist
       </button>
 
     </div>
+
+    <app-episode-notes
+      *ngIf="anime"
+      [animeId]="anime.id"
+      [animeTitle]="getTitle()"
+      [totalEpisodes]="anime.episodes || 0"
+    >
+    </app-episode-notes>
 
   </div>
 
