@@ -370,22 +370,41 @@
   }
 
   .episode-buttons {
-
+  
     gap: 5px;
-
+  
     margin-top: 10px;
+    
+    flex-wrap: nowrap;
   }
-
-/* Removed episode-controls - using simple flex layout */
-
+  
+  .episode-buttons button {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+  
+  .review-btn,
+  .remove-round-btn {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .review-btn mat-icon,
+  .remove-round-btn mat-icon {
+    font-size: 18px;
+  }
+  
+  /* Removed episode-controls - using simple flex layout */
+  
   .tracker-actions {
-
+  
     display: grid;
-
+  
     grid-template-columns: 1fr 1fr;
-
+  
     width: 100%;
   }
-
-
+  
+  
 }
