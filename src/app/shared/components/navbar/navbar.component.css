@@ -23,24 +23,52 @@ nav {
 }
 
 .logo {
-
+  
   font-size: 1.5rem;
-
+  
   font-weight: 700;
-
+  
   cursor: pointer;
-
+  
   white-space: nowrap;
+  
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  background:
-    linear-gradient(
-      135deg,
-      #f7c948,
-      #ff9f43
-    );
+/* Hero title with whimsical Ghibli-esque font */
+.hero-title {
+  font-family: 'Almendra Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #D4A373;
+  transition: all 0.3s ease;
+}
 
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Day mode (Yellow Theme) */
+.day-mode .hero-title,
+body:not(.dark-theme) .hero-title {
+  color: #D4A373;
+  -webkit-text-stroke: 1px #2B1E22;
+}
+
+/* Night mode (Violet Theme) */
+.dark-theme .hero-title,
+.night-mode .hero-title {
+  color: #7c5cff;
+  -webkit-text-stroke: 1px #1A0B2E;
+  text-shadow: 0 0 15px rgba(124, 92, 255, 0.4);
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  /* keep the PNG visible (not affected by the gradient text-clip) */
+  -webkit-text-fill-color: initial;
 }
 
 /* ==========================
@@ -262,6 +290,42 @@ nav {
     font-size: 13px;
 
     color: inherit;
+
+    flex: 1;
+    padding: 8px 4px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-bottom-nav a.active,
+  .mobile-bottom-nav a.router-link-active {
+
+    color: #f7c948;
+  }
+
+  .mobile-bottom-nav a.active span,
+  .mobile-bottom-nav a.router-link-active span {
+
+    transform: scale(1.15);
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .more-btn {
+
+    transition: all 0.3s ease;
+  }
+
+  .more-btn:active {
+
+    transform: scale(0.95);
+  }
+
+  .more-btn.active {
+    color: #f7c948;
+  }
+
+  .more-btn.active mat-icon {
+    color: #f7c948;
   }
 
   .more-menu {
@@ -291,3 +355,4 @@ nav {
   }
   
 }
+

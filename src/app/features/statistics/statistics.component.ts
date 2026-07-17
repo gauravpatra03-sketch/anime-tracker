@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { StorageService } from 'src/app/core/services/storage.service';
 import { ChartData, ChartType, ChartOptions } from 'chart.js';
 import { Anime } from 'src/app/models/anime.model';
 import { ThemeService } from 'src/app/core/services/theme.service';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -21,6 +22,18 @@ export class StatisticsComponent implements OnInit {
   planToWatch = 0;
   dropped = 0;
   completionPercentage = 0;
+
+  // Animated counter values
+  animatedTotalAnime = 0;
+  animatedEpisodesWatched = 0;
+  animatedCompleted = 0;
+  animatedWatching = 0;
+  animatedPlanToWatch = 0;
+  animatedDropped = 0;
+  animatedCompletionPercentage = 0;
+
+  private animationDuration = 1500; // ms
+  private animationFrameId: any;
 
   pieChartType: 'pie' = 'pie';
 
@@ -81,32 +94,33 @@ export class StatisticsComponent implements OnInit {
       ];
   }
 
-  pieChartOptions: ChartOptions<'pie'> = {
+  get pieChartOptions(): ChartOptions<'pie'> {
+    return {
+      responsive: true,
 
-    responsive: true,
+      plugins: {
 
-    plugins: {
+        legend: {
 
-      legend: {
+          position: 'bottom',
 
-        position: 'bottom',
+          labels: {
 
-        labels: {
+            color:
+              this.themeService.isDarkMode
+                ? '#ffffff'
+                : '#222222',
 
-          color:
-            this.themeService.isDarkMode
-              ? '#ffffff'
-              : '#222222',
+            padding: 25,
 
-          padding: 25,
-
-          font: {
-            size: 14
+            font: {
+              size: 14
+            }
           }
         }
       }
-    }
-  };
+    };
+  }
 
   ngOnInit(): void {
 
@@ -170,5 +184,66 @@ export class StatisticsComponent implements OnInit {
 
     this.pieChartData.datasets[0].backgroundColor =
       this.chartColors;
+
+    // Trigger counter animations
+    this.animateCounters();
+  }
+
+  private animateCounters(): void {
+    // Cancel any existing animation
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+    }
+
+    const startValues = {
+      totalAnime: this.animatedTotalAnime,
+      episodesWatched: this.animatedEpisodesWatched,
+      completed: this.animatedCompleted,
+      watching: this.animatedWatching,
+      planToWatch: this.animatedPlanToWatch,
+      dropped: this.animatedDropped,
+      completionPercentage: this.animatedCompletionPercentage
+    };
+
+    const endValues = {
+      totalAnime: this.totalAnime,
+      episodesWatched: this.episodesWatched,
+      completed: this.completed,
+      watching: this.watching,
+      planToWatch: this.planToWatch,
+      dropped: this.dropped,
+      completionPercentage: this.completionPercentage
+    };
+
+    const startTime = performance.now();
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / this.animationDuration, 1);
+
+      // Easing function (ease-out)
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+
+      // Update animated values
+      this.animatedTotalAnime = Math.round(startValues.totalAnime + (endValues.totalAnime - startValues.totalAnime) * easeOut);
+      this.animatedEpisodesWatched = Math.round(startValues.episodesWatched + (endValues.episodesWatched - startValues.episodesWatched) * easeOut);
+      this.animatedCompleted = Math.round(startValues.completed + (endValues.completed - startValues.completed) * easeOut);
+      this.animatedWatching = Math.round(startValues.watching + (endValues.watching - startValues.watching) * easeOut);
+      this.animatedPlanToWatch = Math.round(startValues.planToWatch + (endValues.planToWatch - startValues.planToWatch) * easeOut);
+      this.animatedDropped = Math.round(startValues.dropped + (endValues.dropped - startValues.dropped) * easeOut);
+      this.animatedCompletionPercentage = Math.round(startValues.completionPercentage + (endValues.completionPercentage - startValues.completionPercentage) * easeOut);
+
+      if (progress < 1) {
+        this.animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    this.animationFrameId = requestAnimationFrame(animate);
+  }
+
+  ngOnDestroy(): void {
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+    }
   }
 }

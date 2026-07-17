@@ -1,0 +1,22 @@
+<cdk-virtual-scroll-viewport
+  [itemSize]="itemSize"
+  [minBufferPx]="minBufferPx"
+  [maxBufferPx]="maxBufferPx"
+  [orientation]="orientation"
+  class="virtual-scroll-viewport"
+  (scrolledIndexChange)="onScrolledIndexChange($event)"
+>
+  <ng-container *cdkVirtualFor="let item of items; let i = index; trackBy: trackByIndex">
+    <div class="virtual-scroll-row">
+      <ng-container *ngIf="itemTemplate; else defaultContent">
+        <ng-template
+          [ngTemplateOutlet]="itemTemplate"
+          [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+        ></ng-template>
+      </ng-container>
+      <ng-template #defaultContent>
+        <ng-content></ng-content>
+      </ng-template>
+    </div>
+  </ng-container>
+</cdk-virtual-scroll-viewport>

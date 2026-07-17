@@ -1,0 +1,83 @@
+<div class="episode-notes-container">
+  <div class="notes-header">
+    <h3><mat-icon>edit_note</mat-icon> Episode Notes</h3>
+    <p class="notes-subtitle">Track your thoughts and ratings for each episode</p>
+  </div>
+
+  <div class="notes-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="episode-select">Episode</label>
+        <select
+          id="episode-select"
+          [(ngModel)]="selectedEpisode"
+          (change)="onEpisodeChange()"
+        >
+          <option *ngFor="let episode of getEpisodeRange(totalEpisodes)" [value]="episode">
+            Episode {{ episode }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Rating</label>
+        <div class="star-rating">
+          <mat-icon
+            *ngFor="let i of [1,2,3,4,5]"
+            class="star"
+            [class.active]="i <= rating"
+            (click)="rating = i"
+          >
+            {{ i <= rating ? 'star' : 'star_border' }}
+          </mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="note-text">Your Note</label>
+      <textarea
+        id="note-text"
+        [(ngModel)]="noteText"
+        placeholder="Write your thoughts about this episode..."
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="save-btn" (click)="saveNote()">
+        {{ editingNoteId ? 'Update Note' : 'Save Note' }}
+      </button>
+      <button
+        *ngIf="editingNoteId"
+        class="cancel-btn"
+        (click)="editingNoteId = null; noteText = ''; rating = 0;"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <div class="notes-list" *ngIf="notes.length > 0">
+    <h4>Your Notes ({{ notes.length }})</h4>
+    <div class="note-item" *ngFor="let note of notes">
+      <div class="note-header">
+        <span class="episode-badge">Episode {{ note.episodeNumber }}</span>
+        <div class="note-rating">
+          <mat-icon *ngFor="let i of [1,2,3,4,5]" class="star" [class.active]="i <= (note.rating || 0)">
+            {{ i <= (note.rating || 0) ? 'star' : 'star_border' }}
+          </mat-icon>
+        </div>
+      </div>
+      <p class="note-text">{{ note.note }}</p>
+      <div class="note-actions">
+        <button class="edit-btn" (click)="editNote(note)"><mat-icon>edit</mat-icon> Edit</button>
+        <button class="delete-btn" (click)="deleteNote(note.id)"><mat-icon>delete</mat-icon> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-notes" *ngIf="notes.length === 0">
+    <p><mat-icon>inbox</mat-icon> No notes yet. Start adding your first episode note above!</p>
+  </div>
+</div>

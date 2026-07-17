@@ -3,6 +3,11 @@
   class="toast"
   [ngClass]="toast.type">
 
-  {{ toast.message }}
+  <span class="toast-message">{{ toast.message }}</span>
+  
+  <div *ngIf="toast.type === 'confirm'" class="toast-actions">
+    <button class="toast-btn confirm-btn" (click)="onConfirm(true)">Yes</button>
+    <button class="toast-btn cancel-btn" (click)="onConfirm(false)">No</button>
+  </div>
 
-</div>
+

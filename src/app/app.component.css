@@ -1,0 +1,67 @@
+/* =========================
+   ROUTE TRANSITION ANIMATIONS
+   ========================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Fade in animation for route changes */
+router-outlet + * {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth page transitions */
+app-home,
+app-search,
+app-anime-details,
+app-tracker,
+app-statistics,
+app-favorites,
+app-recently-viewed,
+app-continue-watching,
+app-profile {
+  animation: pageEnter 0.5s ease-out;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Alternative slide animation for variety */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply different animations based on route */
+app-search,
+app-tracker,
+app-favorites {
+  animation: slideIn 0.5s ease-out;
+}

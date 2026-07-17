@@ -22,8 +22,23 @@ export class SearchStateService {
     this.scrollY = y;
   }
 
-  getCacheKey(query: string, page: number) {
-    return `${query}-${page}`;
+  restoreScroll() {
+    if (this.scrollY > 0) {
+      // Defer until the view has rendered the results
+      setTimeout(() => {
+        window.scrollTo({ top: this.scrollY, behavior: 'auto' });
+      }, 0);
+    }
+  }
+
+  getCacheKey(
+    query: string,
+    page: number,
+    genre: string = '',
+    sort: string = '',
+    category: string = ''
+  ) {
+    return `${query}-${page}-${genre}-${sort}-${category}`;
   }
 
   clearState() {

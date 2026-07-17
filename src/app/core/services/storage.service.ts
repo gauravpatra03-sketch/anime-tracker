@@ -1,13 +1,16 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Anime } from 'src/app/models/anime.model';
+import { WatchHistoryService } from './watch-history.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StorageService {
 
-  constructor() { }
+  constructor(
+    private watchHistoryService: WatchHistoryService
+  ) { }
 
   private watchlistSubject =
     new BehaviorSubject<Anime[]>(
@@ -41,7 +44,6 @@ export class StorageService {
   }
 
   addToWatchlist(anime: Anime) {
-
     const watchlist = this.getWatchlist();
 
     const exists = watchlist.some(
@@ -63,20 +65,25 @@ export class StorageService {
       watchlist
     );
 
+    // Record history event
+    this.watchHistoryService.addEvent({
+      animeId: anime.id,
+      animeTitle: this.getTitle(anime),
+      animeImage: anime.image || anime.coverImage?.large || '',
+      eventType: 'added'
+    });
+
     return true;
   }
 
   updateAnime(updatedAnime: Anime) {
-
     const watchlist = this.getWatchlist();
 
     const updatedWatchlist = watchlist.map(
       (anime: Anime) => {
-
         if (anime.id === updatedAnime.id) {
           return updatedAnime;
         }
-
         return anime;
       }
     );
@@ -92,7 +99,6 @@ export class StorageService {
   }
 
   removeAnime(id: number) {
-
     const watchlist =
       this.getWatchlist();
 
@@ -136,7 +142,6 @@ export class StorageService {
     this.favoritesSubject.next(
       updated
     );
-    
   }
 
   isFavorite(anime: Anime): boolean {
@@ -180,7 +185,6 @@ export class StorageService {
   }
 
   exportWatchlist() {
-
     const watchlist =
       this.getWatchlist();
 
@@ -222,7 +226,6 @@ export class StorageService {
   importWatchlist(
     animes: Anime[]
   ) {
-
     localStorage.setItem(
       'watchlist',
       JSON.stringify(animes)
@@ -230,6 +233,17 @@ export class StorageService {
 
     this.watchlistSubject.next(
       animes
+    );
+  }
+
+  private getTitle(anime: Anime): string {
+    if (typeof anime.title === 'string') {
+      return anime.title;
+    }
+    return (
+      anime.title?.english ||
+      anime.title?.romaji ||
+      ''
     );
   }
 }

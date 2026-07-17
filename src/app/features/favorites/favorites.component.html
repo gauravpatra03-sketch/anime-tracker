@@ -2,7 +2,7 @@
 
   <div class="favorites-header">
 
-    <h1>❤️ My Favorites</h1>
+    <h1><mat-icon>favorite</mat-icon> My Favorites</h1>
 
     <p>
       Your personal collection of beloved anime.
@@ -10,18 +10,15 @@
 
   </div>
 
-  <div
+  <app-empty-state
     *ngIf="favorites.length === 0"
-    class="empty-state"
+    icon="favorite"
+    title="No Favorite Anime Yet"
+    message="Start adding anime to build your collection."
+    buttonText="Discover Anime"
+    [buttonLink]="'/search'"
   >
-
-    <h2>❤️ No Favorite Anime Yet</h2>
-
-    <p>
-      Start adding anime to build your collection.
-    </p>
-
-  </div>
+  </app-empty-state>
 
   <div
     *ngIf="favorites.length > 0"
@@ -37,17 +34,8 @@
         [anime]="anime">
       </app-anime-card>
 
-      <button
-        class="remove-btn"
-        (click)="remove(anime)"
-      >
-
-        ❌ Remove
-
-      </button>
-
     </div>
 
   </div>
 
-</div>
+

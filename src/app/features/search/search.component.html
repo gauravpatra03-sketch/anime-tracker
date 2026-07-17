@@ -10,7 +10,7 @@
 
     <div class="search-box">
 
-      <input [(ngModel)]="searchText" (input)="onSearch()" placeholder="🔍 Search anime...">
+      <input [(ngModel)]="searchText" (input)="onSearch()" placeholder="Search anime...">
 
       <button class="search-btn" (click)="search()">
 
@@ -20,43 +20,103 @@
 
     </div>
 
+    <!-- Filter bar -->
+    <div class="filter-bar">
+
+      <div class="category-chips">
+        <button
+          *ngFor="let cat of categoryOptions"
+          class="chip"
+          [class.active]="selectedCategory === cat.value"
+          (click)="selectedCategory = cat.value; onFilterChange()"
+        >
+          {{ cat.label }}
+        </button>
+      </div>
+
+      <div class="filter-selects">
+        <select
+          class="filter-select"
+          aria-label="Filter by genre"
+          [(ngModel)]="selectedGenre"
+          (change)="onFilterChange()"
+        >
+          <option value="">All Genres</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Sort results"
+          [(ngModel)]="selectedSort"
+          (change)="onFilterChange()"
+        >
+          <option *ngFor="let s of sortOptions" [value]="s.value">{{ s.label }}</option>
+        </select>
+
+        <button
+          class="clear-filters-btn"
+          *ngIf="hasActiveFilters"
+          (click)="clearFilters()"
+        >
+          Clear Filters
+        </button>
+      </div>
+
+    </div>
+
     <p class="hint" *ngIf="
         searchText.length > 0 &&
-        searchText.length < 3
+        searchText.length < 3 &&
+        !hasActiveFilters
       ">
 
       Type at least 3 characters...
 
     </p>
 
-    <div class="error-box" *ngIf="errorMessage">
-
-      ⚠️ {{ errorMessage }}
-
-    </div>
+    <app-error-state
+      *ngIf="errorMessage"
+      icon="warning"
+      title="Search Error"
+      [message]="errorMessage"
+      buttonText="Try Again"
+      [onRetry]="retrySearch"
+    >
+    </app-error-state>
 
     <div *ngIf="loading" class="loading">
 
-      🔄 Loading Anime...
+      <mat-icon>sync</mat-icon> Loading Anime...
 
     </div>
 
   </div>
 
-  <div class="results">
-
-    <app-anime-card *ngFor="let anime of animes" [anime]="anime">
-
-    </app-anime-card>
-
+  <div class="results" *ngIf="animes.length > 0">
+    <app-anime-card
+      *ngFor="let anime of animes; trackBy: trackById"
+      [anime]="anime"
+    ></app-anime-card>
   </div>
 
-  <button class="load-more-btn" *ngIf="
-    animes.length > 0 &&
-    hasMore &&
-    !loading
-  " (click)="loadMore()">
-    Load More Anime
+  <div class="no-results" *ngIf="
+      !loading &&
+      !errorMessage &&
+      (searchText.length >= 3 || hasActiveFilters) &&
+      animes.length === 0
+    ">
+    <p>No anime found for the current search/filters.</p>
+  </div>
+
+  <button
+    class="load-more-btn"
+    *ngIf="hasMore && animes.length > 0"
+    [disabled]="isLoadingMore"
+    (click)="loadMore()"
+  >
+    <mat-icon *ngIf="isLoadingMore">sync</mat-icon>
+    {{ isLoadingMore ? 'Loading...' : 'Load More' }}
   </button>
 
 </div>

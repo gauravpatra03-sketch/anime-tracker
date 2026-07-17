@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface Toast {
   message: string;
@@ -7,7 +7,9 @@ export interface Toast {
     | 'success'
     | 'warning'
     | 'error'
-    | 'info';
+    | 'info'
+    | 'confirm';
+  confirmId?: string;
 }
 
 @Injectable({
@@ -17,6 +19,11 @@ export class ToastService {
 
   private toastSubject =
     new BehaviorSubject<Toast | null>(
+      null
+    );
+
+  private confirmSubject =
+    new BehaviorSubject<boolean | null>(
       null
     );
 
@@ -33,9 +40,11 @@ export class ToastService {
       type
     });
 
-    setTimeout(() => {
-      this.toastSubject.next(null);
-    }, 3000);
+    if (type !== 'confirm') {
+      setTimeout(() => {
+        this.toastSubject.next(null);
+      }, 3000);
+    }
   }
 
   success(message: string) {
@@ -52,5 +61,31 @@ export class ToastService {
 
   info(message: string) {
     this.show(message, 'info');
+  }
+
+  confirm(message: string): Observable<boolean> {
+    const confirmId = 'confirm-' + Date.now();
+    this.toastSubject.next({
+      message,
+      type: 'confirm',
+      confirmId
+    });
+    return new Observable<boolean>(observer => {
+      const subscription = this.confirmSubject.asObservable().subscribe(result => {
+        if (result !== null) {
+          this.toastSubject.next(null);
+          this.confirmSubject.next(null);
+          observer.next(result);
+          observer.complete();
+        }
+      });
+      return {
+        unsubscribe: () => subscription.unsubscribe()
+      };
+    });
+  }
+
+  confirmResponse(result: boolean) {
+    this.confirmSubject.next(result);
   }
 }

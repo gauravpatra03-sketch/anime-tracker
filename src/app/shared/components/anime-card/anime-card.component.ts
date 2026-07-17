@@ -11,8 +11,10 @@ import { ToastService } from 'src/app/core/services/toast.service';
 export class AnimeCardComponent {
 
   @Input() anime!: Anime;
+  @Input() index: number = 0;
 
   isFav = false;
+  imageLoaded: boolean = false;
 
   constructor(
     private storageService: StorageService,
@@ -44,13 +46,13 @@ export class AnimeCardComponent {
     if (!wasFavorite) {
 
       this.toastService.info(
-        `${title} added to Favorites ❤️`
+        `${title} added to Favorites`
       );
     }
     else {
 
       this.toastService.warning(
-        `${title} removed from Favorites 💔`
+        `${title} removed from Favorites`
       );
     }
   }
@@ -74,5 +76,14 @@ export class AnimeCardComponent {
       this.anime.title?.romaji ||
       'Unknown'
     );
+  }
+
+  getAnimationDelay(): string {
+    // Staggered animation: each card delays by 0.1s
+    return `${this.index * 0.1}s`;
+  }
+
+  onImageLoad(): void {
+    this.imageLoaded = true;
   }
 }

@@ -10,8 +10,6 @@ import { ProfileService } from 'src/app/core/services/profile.service';
 })
 export class NavbarComponent {
 
-  favoritesCount = 0;
-
   username = 'Anime Fan';
 
   showMore = false;
@@ -29,12 +27,6 @@ export class NavbarComponent {
   }
 
   ngOnInit() {
-
-    this.storageService.favorites$
-      .subscribe(favs => {
-        this.favoritesCount = favs.length;
-      });
-
     const profile =
       this.profileService.getProfile();
 

@@ -21,6 +21,8 @@ export interface Anime {
 
   synopsis?: string;
 
+  genres?: string[];
+
   watchedEpisodes?: number;
 
   status?:

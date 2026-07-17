@@ -1,7 +1,7 @@
 <div class="recent-page">
 
   <h1 class="page-title">
-    🔥 Recently Viewed
+    <mat-icon>local_fire</mat-icon> Recently Viewed
   </h1>
 
   <p
@@ -11,16 +11,15 @@
     Continue exploring the anime you've recently checked.
   </p>
 
-  <div
-    class="empty-state"
+  <app-empty-state
     *ngIf="recentlyViewed.length === 0"
+    icon="schedule"
+    title="No recently viewed anime"
+    message="Start searching anime and they'll appear here."
+    buttonText="Search Anime"
+    [buttonLink]="'/search'"
   >
-    <h2>🕒 No recently viewed anime.</h2>
-
-    <p>
-      Start searching anime and they'll appear here.
-    </p>
-  </div>
+  </app-empty-state>
 
   <div
     class="results"

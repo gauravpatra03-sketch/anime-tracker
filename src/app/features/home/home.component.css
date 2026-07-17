@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: center;
 
-  padding: 50px;
+  padding: 20px;
 
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.25),
@@ -214,7 +214,9 @@
 
     padding: 12px;
 
-    align-items: flex-start;
+    align-items: center;
+
+    background-attachment: scroll;
   }
 
   .glass-card {
@@ -287,15 +289,6 @@
     font-size: 12px;
 
     margin-top: 6px;
-  }
-
-}
-
-@media (max-width:768px) {
-
-  .home-container {
-
-    background-attachment: scroll;
   }
 
 }

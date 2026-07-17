@@ -1,0 +1,58 @@
+<div class="watch-time-heatmap-container">
+  <div class="heatmap-header">
+    <mat-icon class="header-icon">local_fire</mat-icon>
+    <h3>Watch Time Heatmap</h3>
+    <p class="heatmap-subtitle">Your anime watching activity pattern</p>
+  </div>
+
+  <div class="heatmap-stats" *ngIf="getTotalActivity() > 0">
+    <div class="heatmap-stat">
+      <span class="stat-value">{{ getTotalActivity() }}</span>
+      <span class="stat-label">Total Events</span>
+    </div>
+    <div class="heatmap-stat">
+      <span class="stat-value">{{ getMostActiveDay() }}</span>
+      <span class="stat-label">Most Active Day</span>
+    </div>
+    <div class="heatmap-stat">
+      <span class="stat-value">{{ formatHour(getMostActiveHour()) }}</span>
+      <span class="stat-label">Most Active Hour</span>
+    </div>
+  </div>
+
+  <div class="heatmap-grid-container">
+    <div class="heatmap-grid">
+      <div class="heatmap-row header-row">
+        <div class="hour-label"></div>
+        <div class="hour-label" *ngFor="let hour of hours">{{ formatHour(hour) }}</div>
+      </div>
+      
+      <div class="heatmap-row" *ngFor="let day of days; let dayIndex = index">
+        <div class="day-label">{{ day }}</div>
+        <div
+          *ngFor="let hour of hours"
+          class="heatmap-cell"
+          [style.background-color]="getCellColor(getActivityForDayHour(dayIndex, hour))"
+          [title]="getActivityForDayHour(dayIndex, hour) + ' events'"
+        >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heatmap-legend">
+    <span class="legend-label">Less</span>
+    <div class="legend-cells">
+      <div class="legend-cell" [style.background-color]="getLegendColors()[0]"></div>
+      <div class="legend-cell" [style.background-color]="getLegendColors()[1]"></div>
+      <div class="legend-cell" [style.background-color]="getLegendColors()[2]"></div>
+      <div class="legend-cell" [style.background-color]="getLegendColors()[3]"></div>
+      <div class="legend-cell" [style.background-color]="getLegendColors()[4]"></div>
+    </div>
+    <span class="legend-label">More</span>
+  </div>
+
+  <div class="no-data" *ngIf="getTotalActivity() === 0">
+    <p><mat-icon>bar_chart</mat-icon> No activity data available yet. Start tracking your anime watching to see patterns!</p>
+  </div>
+</div>
