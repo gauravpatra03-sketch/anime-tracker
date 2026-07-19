@@ -87,7 +87,7 @@
 
     <div *ngIf="loading" class="loading">
 
-      <mat-icon>sync</mat-icon> Loading Anime...
+      <app-loader type="card" [count]="6"></app-loader>
 
     </div>
 
@@ -95,8 +95,9 @@
 
   <div class="results" *ngIf="animes.length > 0">
     <app-anime-card
-      *ngFor="let anime of animes; trackBy: trackById"
+      *ngFor="let anime of animes; trackBy: trackById; let i = index"
       [anime]="anime"
+      [index]="i"
     ></app-anime-card>
   </div>
 

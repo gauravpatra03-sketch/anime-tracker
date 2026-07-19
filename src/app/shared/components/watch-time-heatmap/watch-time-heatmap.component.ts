@@ -14,7 +14,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 export class WatchTimeHeatmapComponent implements OnInit, OnChanges {
   @Input() daysToShow: number = 90;
 
-  heatmapData: Map<string, number> = new Map();
+  hourlyData: Map<string, number> = new Map();
   days: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   hours: number[] = Array.from({ length: 24 }, (_, i) => i);
   maxValue: number = 0;
@@ -33,22 +33,29 @@ export class WatchTimeHeatmapComponent implements OnInit, OnChanges {
   }
 
   private loadHeatmapData(): void {
-    this.heatmapData = this.watchHistoryService.getDailyActivity(this.daysToShow);
+    this.hourlyData = this.watchHistoryService.getHourlyActivity(this.daysToShow);
     
-    // Find max value for color scaling
-    const values = Array.from(this.heatmapData.values());
-    this.maxValue = Math.max(...values, 1); // Minimum of 1 to avoid division by zero
+    // Find max value for color scaling across all hourly cells
+    const values = Array.from(this.hourlyData.values());
+    this.maxValue = Math.max(...values, 1);
   }
 
   getActivityForDayHour(dayIndex: number, hour: number): number {
-    // Get a date for the specific day and hour
     const now = new Date();
-    const date = new Date(now);
-    date.setDate(now.getDate() - (now.getDay() - dayIndex + 7) % 7);
-    date.setHours(hour, 0, 0, 0);
-    
-    const dateKey = this.getDateKey(date);
-    return this.heatmapData.get(dateKey) || 0;
+    let total = 0;
+
+    // Iterate over the last `daysToShow` days
+    for (let i = 0; i < this.daysToShow; i++) {
+      const date = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+      // Check if this date's day-of-week matches the requested dayIndex
+      if (date.getDay() === dayIndex) {
+        const dateKey = this.getDateKey(date);
+        const hourlyKey = `${dateKey}-${hour}`;
+        total += this.hourlyData.get(hourlyKey) || 0;
+      }
+    }
+
+    return total;
   }
 
   getCellColor(value: number): string {
@@ -100,14 +107,16 @@ export class WatchTimeHeatmapComponent implements OnInit, OnChanges {
   }
 
   getTotalActivity(): number {
-    return Array.from(this.heatmapData.values()).reduce((sum, val) => sum + val, 0);
+    return Array.from(this.hourlyData.values()).reduce((sum, val) => sum + val, 0);
   }
 
   getMostActiveDay(): string {
     const dayActivity = new Map<number, number>();
     
-    this.heatmapData.forEach((count, dateKey) => {
-      const date = new Date(dateKey);
+    this.hourlyData.forEach((count, hourlyKey) => {
+      // hourlyKey format: "YYYY-MM-DD-HH"
+      const datePart = hourlyKey.substring(0, 10);
+      const date = new Date(datePart);
       const dayIndex = date.getDay();
       dayActivity.set(dayIndex, (dayActivity.get(dayIndex) || 0) + count);
     });
@@ -128,9 +137,9 @@ export class WatchTimeHeatmapComponent implements OnInit, OnChanges {
   getMostActiveHour(): number {
     const hourActivity = new Map<number, number>();
     
-    this.heatmapData.forEach((count, dateKey) => {
-      const date = new Date(dateKey);
-      const hour = date.getHours();
+    this.hourlyData.forEach((count, hourlyKey) => {
+      // hourlyKey format: "YYYY-MM-DD-HH"
+      const hour = parseInt(hourlyKey.split('-')[3], 10);
       hourActivity.set(hour, (hourActivity.get(hour) || 0) + count);
     });
 

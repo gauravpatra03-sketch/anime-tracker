@@ -86,24 +86,3 @@
     );
 }
 
-.progress-fill {
-
-  animation:
-    pulseBar
-    2s infinite;
-}
-
-@keyframes pulseBar {
-
-  0% {
-    filter: brightness(1);
-  }
-
-  50% {
-    filter: brightness(1.25);
-  }
-
-  100% {
-    filter: brightness(1);
-  }
-}

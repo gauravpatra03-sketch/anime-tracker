@@ -27,11 +27,12 @@
 
     <div
       class="favorite-item"
-      *ngFor="let anime of favorites"
+      *ngFor="let anime of favorites; let i = index"
     >
 
       <app-anime-card
-        [anime]="anime">
+        [anime]="anime"
+        [index]="i">
       </app-anime-card>
 
     </div>

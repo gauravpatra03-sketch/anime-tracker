@@ -1,7 +1,7 @@
 <div
   *ngIf="toast"
   class="toast"
-  [ngClass]="toast.type">
+  [ngClass]="[toast.type, isLeaving ? 'leaving' : '']">
 
   <span class="toast-message">{{ toast.message }}</span>
   
@@ -10,4 +10,8 @@
     <button class="toast-btn cancel-btn" (click)="onConfirm(false)">No</button>
   </div>
 
+  <button class="toast-close" *ngIf="toast.type !== 'confirm'" (click)="dismiss()">
+    <mat-icon>close</mat-icon>
+  </button>
 
+</div>
