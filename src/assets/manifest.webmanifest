@@ -1,13 +1,13 @@
 {
-  "name": "Anime Tracker",
-  "short_name": "AnimeTrack",
+  "name": "AniVault",
+  "short_name": "AniVault",
   "description": "Track your anime watching journey with style",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1a1a2e",
-  "theme_color": "#7c5cff",
+  "theme_color": "#D4A373",
   "orientation": "portrait-primary",
   "icons": [
     {

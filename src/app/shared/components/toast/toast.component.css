@@ -39,6 +39,10 @@
   gap: 15px;
 }
 
+.toast.leaving {
+  animation: slideOut 0.3s ease forwards;
+}
+
 .toast-message {
   flex: 1;
 }
@@ -152,4 +156,48 @@
     transform:
       translateX(0);
   }
+}
+
+@keyframes slideOut {
+
+  from {
+
+    opacity: 1;
+
+    transform:
+      translateX(0);
+  }
+
+  to {
+
+    opacity: 0;
+
+    transform:
+      translateX(100px);
+  }
+}
+
+.toast-close {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: auto !important;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.toast-close:hover {
+  opacity: 1;
+  transform: none !important;
+}
+
+.toast-close mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
 }

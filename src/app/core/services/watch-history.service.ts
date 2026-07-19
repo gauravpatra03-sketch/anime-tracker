@@ -91,6 +91,25 @@ export class WatchHistoryService {
     return dailyActivity;
   }
 
+  getHourlyActivity(lastDays: number = 90): Map<string, number> {
+    const hourlyActivity = new Map<string, number>();
+    const now = new Date();
+    const startDate = new Date(now.getTime() - lastDays * 24 * 60 * 60 * 1000);
+
+    // Count events per day+hour combination
+    this.history.forEach(event => {
+      const eventDate = new Date(event.timestamp);
+      if (eventDate >= startDate) {
+        const dateKey = this.getDateKey(eventDate);
+        const hour = eventDate.getHours();
+        const hourlyKey = `${dateKey}-${hour}`;
+        hourlyActivity.set(hourlyKey, (hourlyActivity.get(hourlyKey) || 0) + 1);
+      }
+    });
+
+    return hourlyActivity;
+  }
+
   private getDateKey(date: Date): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   }

@@ -272,10 +272,11 @@
     translateY(-3px);
 }
 
-@media (max-width:768px) {
+  @media (max-width:768px) {
 
   .tracker-page {
     padding: 12px;
+    overflow-x: hidden;
   }
 
   .tracker-header {
@@ -300,7 +301,7 @@
   .tracker-filters select {
 
     width: 100%;
-    min-width: auto;
+    min-width: 0;
 
     padding: 12px;
     font-size: 14px;
@@ -374,18 +375,26 @@
     gap: 5px;
 
     margin-top: 10px;
+
+    flex-wrap: nowrap;
   }
 
 /* Removed episode-controls - using simple flex layout */
 
-  .tracker-actions {
+}
 
-    display: grid;
+@media (max-width: 480px) {
 
-    grid-template-columns: 1fr 1fr;
-
-    width: 100%;
+  .tracker-grid {
+    grid-template-columns: 1fr;
   }
 
+  .tracker-card {
+    padding: 10px;
+  }
+
+  .tracker-card img {
+    height: 200px;
+  }
 
 }

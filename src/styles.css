@@ -44,16 +44,21 @@ body {
     'Poppins',
     sans-serif;
 
-  background:
-    linear-gradient(
-      135deg,
-      #f8f5ef,
-      #ece6da
-    );
+  background: linear-gradient(-45deg, #f8f5ef, #ece6da, #f0e6d3, #e8dcc8);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
 
   min-height: 100vh;
   
   overflow-y: visible;
+
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Ensure proper scrolling on all pages */
@@ -136,6 +141,17 @@ body.dark-theme {
       0,
       0.15
     );
+}
+
+/* =========================
+   THEME TRANSITION
+========================= */
+
+body.theme-transitioning,
+body.theme-transitioning *,
+body.theme-transitioning *::before,
+body.theme-transitioning *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease !important;
 }
 
 /* =========================
@@ -244,12 +260,19 @@ button {
 
   cursor: pointer;
 
-  transition: 0.2s;
+  transition: all 0.2s ease;
+  
+  position: relative;
+  overflow: hidden;
 }
 
 button:hover {
 
   transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0px) scale(0.97);
 }
 
 button,
@@ -378,6 +401,26 @@ body.dark-theme app-home .secondary-btn:hover {
    NAVBAR DARK MODE 
 ========================= */
 
+body.dark-theme .hero-title {
+  animation: textGlowDark 2.5s ease-in-out infinite;
+}
+
+@keyframes textGlowDark {
+  0%, 100% { 
+    text-shadow: 0 0 5px rgba(124, 92, 255, 0.3);
+  }
+  50% { 
+    text-shadow: 0 0 20px rgba(124, 92, 255, 0.6), 0 0 40px rgba(124, 92, 255, 0.3);
+  }
+}
+
+/* Night mode (Violet Theme) */
+body.dark-theme .hero-title,
+.night-mode .hero-title {
+  color: #7c5cff !important;
+  text-shadow: 0 0 15px rgba(124, 92, 255, 0.4) !important;
+}
+
 body.dark-theme .desktop-nav {
   background: rgba(18,18,35,0.65) !important;
   border-bottom: 1px solid rgba(255,255,255,0.08) !important;
@@ -505,7 +548,7 @@ body.dark-theme .mobile-bottom-nav .more-btn.active mat-icon {
 
 body.dark-theme app-statistics .statistics-header p {
 
-  color: #d5d5d5 !important;
+  color: #d5d5d5 !important; 
 }
 
 body.dark-theme app-statistics .stat-card {
@@ -1559,6 +1602,10 @@ body.dark-theme .heatmap-stat {
 
 body.dark-theme .heatmap-stat:hover {
   background: rgba(30, 30, 50, 0.8) !important;
+}
+
+body.dark-theme .heatmap-cell:hover {
+  border: 2px solid #7c5cff !important;
 }
 
 body.dark-theme .hour-label {

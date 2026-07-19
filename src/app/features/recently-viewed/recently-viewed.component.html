@@ -27,8 +27,9 @@
   >
 
     <app-anime-card
-      *ngFor="let anime of recentlyViewed"
-      [anime]="anime">
+      *ngFor="let anime of recentlyViewed; let i = index"
+      [anime]="anime"
+      [index]="i">
 
     </app-anime-card>
 

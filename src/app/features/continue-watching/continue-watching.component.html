@@ -22,7 +22,8 @@
 
     <div
       class="continue-card"
-      *ngFor="let anime of continueWatching"
+      *ngFor="let anime of continueWatching; let i = index"
+      [style.animation-delay]="i * 0.1 + 's'"
     >
 
        <img

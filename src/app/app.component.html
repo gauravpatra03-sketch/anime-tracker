@@ -1,5 +1,7 @@
 <app-navbar></app-navbar>
 
-<router-outlet (activate)="onActivate($event)"></router-outlet>
+<div [@routeAnimations]="o?.activatedRouteData?.['animation']">
+  <router-outlet (activate)="onActivate($event)" #o="outlet"></router-outlet>
+</div>
 
 <app-toast></app-toast>
