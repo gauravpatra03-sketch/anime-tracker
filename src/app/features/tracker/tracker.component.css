@@ -277,6 +277,25 @@
   .tracker-page {
     padding: 12px;
     overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .tracker-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .tracker-card {
+    padding: 10px;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .tracker-card img {
+    height: 160px;
+    max-width: 100%;
+    object-fit: cover;
   }
 
   .tracker-header {
@@ -374,6 +393,8 @@
 
     gap: 5px;
 
+    flex-shrink: 0;
+
     margin-top: 10px;
 
     flex-wrap: nowrap;
@@ -387,15 +408,51 @@
 
   .tracker-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 8px;
   }
 
   .tracker-card {
-    padding: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .tracker-card img {
-    height: 180px;
+    height: 140px;
+    max-width: 100%;
+    object-fit: cover;
   }
 
+  .tracker-card h3 {
+    font-size: 0.8rem;
+    min-height: 35px;
+  }
+
+  .episodes {
+    font-size: 11px;
+  }
+
+  .episode-buttons button {
+    width: 42px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .episode-buttons button,
+  .review-btn,
+  .remove-round-btn {
+    flex-shrink: 0;
+  }
+
+  .episode-buttons button mat-icon,
+  .review-btn mat-icon,
+  .remove-round-btn mat-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
