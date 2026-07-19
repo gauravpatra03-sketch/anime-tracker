@@ -386,7 +386,8 @@
 @media (max-width: 480px) {
 
   .tracker-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .tracker-card {
@@ -394,7 +395,7 @@
   }
 
   .tracker-card img {
-    height: 200px;
+    height: 180px;
   }
 
 }
