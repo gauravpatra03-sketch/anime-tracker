@@ -86,29 +86,6 @@
     );
 }
 
-.dark-theme .progress-fill {
-
-  background:
-    linear-gradient(
-      90deg,
-      #7c5cff,
-      #9f7aea
-    );
-
-  box-shadow:
-    0 0 18px
-    rgba(
-      124,
-      92,
-      255,
-      0.8
-    );
-}
-
-.dark-theme .progress-text {
-  color: white;
-}
-
 .progress-fill {
 
   animation:
