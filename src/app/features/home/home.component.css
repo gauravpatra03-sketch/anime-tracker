@@ -164,7 +164,7 @@
       255,
       0.22);
 
-  backdrop-filter: blur(15px);
+  backdrop-filter: blur(2px);
 
   border:
     1px solid rgba(255,
@@ -214,7 +214,9 @@
 
     padding: 12px;
 
-    align-items: center;
+    align-items: flex-start;
+
+    padding-top: 0px;
 
     background-attachment: scroll;
   }
@@ -223,9 +225,11 @@
 
     width: 100%;
 
-    padding: 25px 15px;
+    padding: 5px 15px 25px 15px;
 
     border-radius: 20px;
+
+    margin-top: 10px;
   }
 
   .hero-content h1 {

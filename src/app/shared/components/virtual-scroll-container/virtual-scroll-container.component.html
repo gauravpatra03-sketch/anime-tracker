@@ -6,16 +6,17 @@
   class="virtual-scroll-viewport"
   (scrolledIndexChange)="onScrolledIndexChange($event)"
 >
-  <ng-container *cdkVirtualFor="let item of items; let i = index; trackBy: trackByIndex">
+  <ng-container *cdkVirtualFor="let row of items; let rowIndex = index; trackBy: trackByIndex">
     <div class="virtual-scroll-row">
-      <ng-container *ngIf="itemTemplate; else defaultContent">
-        <ng-template
-          [ngTemplateOutlet]="itemTemplate"
-          [ngTemplateOutletContext]="{ $implicit: item, index: i }"
-        ></ng-template>
+      <ng-container *ngIf="itemTemplate; else noTemplate">
+        <ng-container 
+          *ngTemplateOutlet="itemTemplate; context: { $implicit: row[rowIndex % itemsPerRow], index: rowIndex * itemsPerRow }"
+        ></ng-container>
       </ng-container>
-      <ng-template #defaultContent>
-        <ng-content></ng-content>
+      <ng-template #noTemplate>
+        <div class="no-template-warning">
+          No item template provided. Use #itemTemplate directive.
+        </div>
       </ng-template>
     </div>
   </ng-container>

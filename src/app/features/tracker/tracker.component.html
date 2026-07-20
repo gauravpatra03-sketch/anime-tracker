@@ -89,18 +89,24 @@
   >
   </app-empty-state>
 
-  <div class="tracker-grid">
+  <app-empty-state
+    *ngIf="watchlist.length > 0 && filteredWatchlist.length === 0"
+    icon="search_off"
+    title="No results found"
+    message="Try adjusting your search or filter criteria."
+  >
+  </app-empty-state>
+
+  <div class="tracker-grid" *ngIf="filteredWatchlist.length > 0">
 
     <div
       class="tracker-card"
-      *ngFor="
-        let anime of
-        getFilteredWatchlist()
-      "
+      *ngFor="let anime of filteredWatchlist; let i = index"
     >
 
       <img
         [src]="getImage(anime)"
+        [alt]="getTitle(anime)"
       >
 
       <h3>
@@ -129,6 +135,7 @@
       </app-progress-bar>
 
       <select
+        [attr.aria-label]="'Update status for ' + getTitle(anime)"
         [(ngModel)]="anime.status"
         (change)="updateStatus(anime)"
       >

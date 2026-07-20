@@ -114,13 +114,11 @@
 
   display: grid;
 
-  grid-template-columns:
-    repeat(auto-fill,
-      minmax(280px, 320px));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 
-  justify-content: center;
+  gap: 25px;
 
-  gap: 35px;
+  padding: 10px;
 }
 
 .tracker-card {
@@ -433,8 +431,14 @@
     font-size: 11px;
   }
 
+  .episode-buttons {
+
+    gap: 2px;
+
+  }
+
   .episode-buttons button {
-    width: 42px;
+    width: 43px;
     height: 38px;
     font-size: 18px;
   }

@@ -1,28 +1,53 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
 import { StorageService } from 'src/app/core/services/storage.service';
 import { Anime } from 'src/app/models/anime.model';
 import { ToastService } from 'src/app/core/services/toast.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-anime-card',
   templateUrl: './anime-card.component.html',
   styleUrls: ['./anime-card.component.css']
 })
-export class AnimeCardComponent {
+export class AnimeCardComponent implements OnChanges, OnDestroy {
 
   @Input() anime!: Anime;
   @Input() index: number = 0;
 
   isFav = false;
   imageLoaded: boolean = false;
+  private favoritesSubscription?: Subscription;
 
   constructor(
     private storageService: StorageService,
     private toastService: ToastService
   ) { }
 
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['anime'] && this.anime) {
+      this.updateFavoriteStatus();
+    }
+  }
+
   ngOnInit() {
-    this.storageService.favorites$.subscribe(favs => {
+    this.updateFavoriteStatus();
+  }
+
+  ngOnDestroy() {
+    if (this.favoritesSubscription) {
+      this.favoritesSubscription.unsubscribe();
+    }
+  }
+
+  private updateFavoriteStatus() {
+    if (!this.anime) return;
+    
+    // Unsubscribe from previous subscription if exists
+    if (this.favoritesSubscription) {
+      this.favoritesSubscription.unsubscribe();
+    }
+    
+    this.favoritesSubscription = this.storageService.favorites$.subscribe(favs => {
       this.isFav = favs.some((a: Anime) => a.id === this.anime.id);
     });
   }

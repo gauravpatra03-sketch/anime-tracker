@@ -21,10 +21,7 @@
   >
   </app-empty-state>
 
-  <div
-    class="results"
-    *ngIf="recentlyViewed.length > 0"
-  >
+  <div class="results" *ngIf="recentlyViewed.length > 0">
 
     <app-anime-card
       *ngFor="let anime of recentlyViewed; let i = index"
