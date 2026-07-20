@@ -12,6 +12,7 @@ import { ToastService } from 'src/app/core/services/toast.service';
 export class TrackerComponent {
 
   watchlist: Anime[] = [];
+  filteredWatchlist: Anime[] = [];
 
   searchText = '';
   selectedStatus = 'All';
@@ -27,6 +28,7 @@ export class TrackerComponent {
     this.storageService.watchlist$
       .subscribe((watchlist: Anime[]) => {
         this.watchlist = watchlist;
+        this.filteredWatchlist = this.getFilteredWatchlist();
       });
   }
 
@@ -269,6 +271,7 @@ export class TrackerComponent {
       }
     );
 
+    this.filteredWatchlist = filtered;
     return filtered;
   }
 }

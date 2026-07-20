@@ -33,6 +33,8 @@ export class VirtualScrollContainerComponent implements OnInit, OnChanges {
   @Input() maxBufferPx: number = 600;
   /** Orientation of the list. */
   @Input() orientation: 'vertical' | 'horizontal' = 'vertical';
+  /** Number of items to display per row (for grid layout). */
+  @Input() itemsPerRow: number = 1;
   /** Emitted when the user scrolls near the end of the list (for infinite loading). */
   @Output() endReached = new EventEmitter<void>();
 
@@ -80,5 +82,22 @@ export class VirtualScrollContainerComponent implements OnInit, OnChanges {
 
   trackByIndex(index: number, item: any): number {
     return index;
+  }
+
+  /** Get items for a specific row (for grid layout) */
+  getRowItems(rowIndex: number): any[] {
+    if (this.itemsPerRow <= 1) {
+      return [this.items[rowIndex]];
+    }
+    const start = rowIndex * this.itemsPerRow;
+    return this.items.slice(start, start + this.itemsPerRow);
+  }
+
+  /** Get total number of rows */
+  get totalRows(): number {
+    if (this.itemsPerRow <= 1) {
+      return this.items.length;
+    }
+    return Math.ceil(this.items.length / this.itemsPerRow);
   }
 }

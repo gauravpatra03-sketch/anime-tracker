@@ -4,6 +4,56 @@
 @import url('https://fonts.googleapis.com/css2?family=Almendra+Display&display=swap');
 
 /* =========================
+   MOBILE PERFORMANCE OPTIMIZATIONS
+========================= */
+@media (max-width: 768px) {
+  /* Disable expensive backdrop-filter on mobile for better performance */
+  .glass-card,
+  .tracker-card,
+  .anime-card,
+  .continue-card,
+  .favorite-item,
+  .empty-state,
+  .empty-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Reduce box-shadows on mobile */
+  .tracker-card,
+  .anime-card,
+  .continue-card,
+  .empty-state,
+  .empty-box {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  /* Disable hover animations on touch devices */
+  .tracker-card:hover,
+  .anime-card:hover,
+  .continue-card:hover {
+    transform: none !important;
+  }
+
+  /* Disable staggered animations after initial load */
+  .anime-card,
+  .continue-card {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Simplify image placeholders */
+  .image-placeholder {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .placeholder-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================
    ANGULAR MATERIAL THEME
 ========================= */
 @import '~@angular/material/prebuilt-themes/indigo-pink.css';
@@ -335,20 +385,19 @@ body.dark-theme app-home .hero-content p {
 }
 
 body.dark-theme app-home .stat-card {
+  /* 1. Keep it completely transparent just like you want */
+  background: rgba(35, 30, 60, 0) !important;
 
-  background:
-    rgba(35,
-      30,
-      60,
-      0.55) !important;
+  /* 2. Give the border some opacity (0.3) so the edges are beautifully visible */
+  border: 1px solid rgba(124, 92, 255, 0.3) !important;
 
-  border:
-    1px solid rgba(124,
-      92,
-      255,
-      0.2) !important;
+  /* 3. A moderate blur (8px) separates the card text from the busy background details */
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+
+  /* 4. Keeps your exact shadow depth */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
 }
-
 body.dark-theme app-home .stat-card:hover {
 
   box-shadow:
@@ -1391,6 +1440,18 @@ body.dark-theme
     width: 44px !important;
     height: 44px !important;
     border-radius: 50% !important;
+  }
+
+  .dark-theme .episode-buttons {
+
+    gap: 2px !important;
+
+  }
+
+  .dark-theme .episode-buttons button {
+    width: 43px !important;
+    height: 38px !important;
+    font-size: 18px !important;
   }
 }
 

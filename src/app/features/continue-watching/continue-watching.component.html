@@ -18,12 +18,11 @@
   >
   </app-empty-state>
 
-  <div class="continue-grid">
+  <div class="continue-grid" *ngIf="continueWatching.length > 0">
 
     <div
       class="continue-card"
       *ngFor="let anime of continueWatching; let i = index"
-      [style.animation-delay]="i * 0.1 + 's'"
     >
 
        <img

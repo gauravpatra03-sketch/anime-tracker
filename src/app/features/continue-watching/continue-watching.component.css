@@ -40,15 +40,11 @@
 
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      auto-fill,
-      minmax(280px, 320px)
-    );
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 
-  justify-content: center;
+  gap: 25px;
 
-  gap: 35px;
+  padding: 10px;
 }
 
 /* ==========================
@@ -277,9 +273,20 @@
   color: #666;
 }
 
+.continue-virtual-scroll {
+  height: calc(100vh - 300px);
+  min-height: 500px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.continue-virtual-scroll .continue-card {
+  margin: 0 10px;
+}
+
 /* ==========================
    MOBILE
-========================== */
+======================== */
 
 @media (max-width:768px) {
 
