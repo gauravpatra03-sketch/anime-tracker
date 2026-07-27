@@ -553,6 +553,47 @@ body.dark-theme app-navbar .logo {
 }
 
 /* ==========================
+   STREAMING SITES DROPDOWN - DARK MODE
+========================== */
+
+body.dark-theme .stream-btn {
+  background: #7c5cff !important;
+  color: white !important;
+}
+
+body.dark-theme .stream-btn:hover {
+  background: #9378ff !important;
+}
+
+body.dark-theme .stream-btn.active {
+  background: #6a4ae0 !important;
+}
+
+body.dark-theme .stream-menu {
+  background: rgba(25, 25, 50, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-theme .stream-menu-header {
+  color: #aaa !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-theme .stream-menu a {
+  color: #e0e0e0 !important;
+}
+
+body.dark-theme .stream-menu a:hover {
+  background: rgba(124, 92, 255, 0.2) !important;
+  color: white !important;
+}
+
+body.dark-theme .stream-menu a mat-icon {
+  color: #999 !important;
+}
+
+/* ==========================
    MOBILE BOTTOM NAV - DARK MODE
    Active item: colour the icon/text only (no full violet fill),
    bar background stays dark.

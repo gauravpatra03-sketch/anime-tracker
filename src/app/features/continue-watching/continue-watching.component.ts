@@ -25,6 +25,7 @@ implements OnInit {
     { name: 'Allmanga', url: 'https://allmanga.to/anime' },
     { name: 'Reanime', url: 'https://reanime.to/home' },
     { name: 'Kuroanime', url: 'https://kuroanime.lol/' },
+    { name: 'Kayoanime', url: 'https://kayoanime.com/' },
     { name: 'Anidb', url: 'https://anidb.app/home' },
     { name: 'Anibd', url: 'https://anibd.app/' },
     { name: 'Anizone', url: 'https://anizone.to/' },
